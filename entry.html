@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f4e6cf">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/entry.css?v=20261101c">
+<link rel="stylesheet" href="assets/entry.css?v=20261231b">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <script src="config.js"></script>
@@ -41,18 +41,15 @@
 <!-- login -->
 <main class="page hidden" id="sc-login">
   <a href="index.html" aria-label="Trang chính"><img class="wm" src="assets/logo-black.png" alt="The Standard." width="760" height="96"></a>
-  <section class="lid">
-    <span class="stamp">60 phút · 73 câu · A1 đến C1</span>
-    <h1>Kiểm tra đầu vào</h1>
-    <p>Bài kiểm tra ngữ pháp, từ vựng và kỹ năng Listening, Reading để The Standard xác định trình độ của bạn và gợi ý lộ trình phù hợp. Không cần làm đề IELTS trọn bộ.</p>
-  </section>
-  <section class="card" style="display:grid;gap:12px">
-    <label for="code" style="font-weight:600">Mã vào thi</label>
-    <input class="input codein" id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234">
-    <div class="row"><button class="btn blue" id="go">Vào thi</button><a class="btn ghost" href="index.html">Về trang chính</a></div>
+  <section class="hero">
+    <div><h1>Kiểm tra đầu vào</h1>
+    <p>Ngữ pháp, từ vựng, Listening và Reading, từ A1 đến C1. Có 73 câu, làm trong 60 phút. Làm xong bạn biết trình độ và khóa học phù hợp.</p></div>
+    <div><label for="code">Mã vào thi</label>
+    <div class="coderow"><input class="input codein" id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234"><button class="btn blue" id="go">Vào thi</button></div></div>
     <p class="msg err" id="lerr" hidden></p>
-    <p class="small">Mã do giáo viên gửi qua Zalo. Mỗi mã chỉ làm được một lần. Nhập lại mã sau khi làm xong để xem kết quả.</p>
+    <p class="hint">Mã do giáo viên gửi qua Zalo. Mỗi mã chỉ làm được một lần. Nhập lại mã sau khi làm xong để xem kết quả.</p>
   </section>
+  <div><a class="btn ghost" href="index.html">Về trang chính</a></div>
 </main>
 
 <!-- rules -->
@@ -64,15 +61,15 @@
     <p class="small" id="rCls"></p>
     <div class="meta"><div><b>60</b><span>phút</span></div><div><b>73</b><span>câu hỏi</span></div><div><b>3</b><span>phần, làm lần lượt</span></div></div>
     <div id="rulesText"></div>
-    <div class="player">
-      <button class="btn" type="button" id="testSound">Thử âm thanh</button>
-      <small>Bạn sẽ nghe một tiếng chuông ngắn.</small>
+    <div class="row">
+      <button class="btn ghost" type="button" id="testSound">Thử âm thanh</button>
+      <span class="small">Bạn sẽ nghe một tiếng chuông ngắn.</span>
     </div>
     <label class="check"><input type="checkbox" id="agree"> Tôi đã đọc và đồng ý với quy định làm bài.</label>
     <p class="msg err" id="rerr" hidden></p>
-    <div class="row" style="justify-content:flex-end">
+    <div class="row ends">
       <button class="btn ghost" type="button" id="outBtn">Đổi mã khác</button>
-      <button class="btn red" type="button" id="startBtn" disabled>Bắt đầu làm bài</button>
+      <button class="btn blue" type="button" id="startBtn" disabled>Bắt đầu làm bài</button>
     </div>
   </section>
 </main>
@@ -84,17 +81,18 @@
     <h2>Bài làm đang diễn ra</h2>
     <p id="resumeMsg">Trang vừa được tải lại. Việc này được tính là một lần vi phạm và thời gian vẫn tiếp tục chạy.</p>
     <p class="msg err" id="resErr" hidden></p>
-    <div class="row" style="justify-content:flex-end"><button class="btn red" id="resumeBtn">Tiếp tục làm bài</button></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn blue" id="resumeBtn">Tiếp tục làm bài</button></div>
   </section>
 </main>
 
 <!-- result -->
 <main class="page hidden" id="sc-result" style="max-width:880px">
   <a href="index.html" aria-label="Trang chính"><img class="wm" src="assets/logo-black.png" alt="The Standard." width="760" height="96"></a>
-  <section class="card" id="resultCard"></section>
+  <div id="resultCard"></div>
 </main>
 
 <!-- exam workspace -->
+<div class="vsw hidden" id="vsw"><button type="button" data-v="l" id="vswL">Audio</button><button type="button" data-v="r">Câu hỏi</button></div>
 <section class="work hidden" id="work">
   <div class="pane left" id="paneL"></div>
   <div class="pane right" id="paneR"></div>
@@ -115,6 +113,6 @@
 <audio id="aud" preload="auto"></audio>
 
 <script src="assets/entry-content.js?v=20261101c"></script>
-<script src="assets/entry.js?v=20261101c"></script>
+<script src="assets/entry.js?v=20261231b"></script>
 </body>
 </html>

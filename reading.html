@@ -6,20 +6,19 @@
 <title>Reading · IELTS Mock Test</title>
 <meta name="theme-color" content="#f4e6cf">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=20261101b">
+<link rel="stylesheet" href="assets/app.css?v=20261231c">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <script src="config.js"></script>
 </head>
 <body>
 <main class="wrap" style="max-width:1280px">
-  <section class="card" id="intro">
-    <span class="stamp">Academic Reading · 3 bài · 40 câu</span>
-    <h2 style="margin-top:10px">Phần Đọc</h2>
+  <section class="card intro" id="intro">
+    <div class="ihead" data-ic="R"><div><h2>Phần Đọc</h2><p class="small">Academic Reading · 3 bài · 40 câu</p></div></div>
     <div id="rn"></div>
     <ul class="clean" style="margin:12px 0">
       <li>Bạn có <b>60 phút</b> cho 3 bài đọc. Nên dành khoảng 20 phút cho mỗi bài.</li>
-      <li>Chọn Passage 1, 2, 3 ở phía trên để chuyển bài. Trên điện thoại, bấm Bài đọc hoặc Câu hỏi để đổi màn hình.</li>
+      <li>Chọn Passage 1, 2, 3 ở phía trên để chuyển bài. Trên máy tính, bôi đen đoạn văn rồi bấm Tô màu. Trên điện thoại, bấm nút Tô màu rồi chạm vào câu. Trên điện thoại, bấm Bài đọc hoặc Câu hỏi để đổi màn hình.</li>
       <li>Hết giờ, bài sẽ tự nộp. Câu trả lời được tự lưu trên máy.</li>
       <li>Bài Đọc thường ngắn hơn đề IELTS thật. Điểm Đọc là band ước tính, chỉ để tham khảo.</li>
     </ul>
@@ -28,11 +27,11 @@
   </section>
 
   <div id="exam" hidden style="display:grid;gap:14px">
-    <div class="row" style="justify-content:space-between">
+    <div class="strip">
       <div class="ptabs" role="tablist" id="ptabs"></div>
+      <div class="mobswitch"><button class="ptab" id="vp" aria-selected="true">Bài đọc</button><button class="ptab" id="vq" aria-selected="false">Câu hỏi</button></div>
       <button class="btn ghost" id="submitBtn">Nộp bài</button>
     </div>
-    <div class="mobswitch"><button class="ptab" id="vp" aria-selected="true">Bài đọc</button><button class="ptab" id="vq" aria-selected="false">Câu hỏi</button></div>
     <div class="split">
       <div class="pane passage" id="ppane" lang="en"></div>
       <div class="pane" id="qpane" lang="en"></div>
@@ -43,14 +42,14 @@
 </main>
 <nav class="qnav" id="qnav" hidden><div class="nums" id="nums"></div></nav>
 <script src="assets/content.js?v=20261102a"></script>
-<script src="assets/app.js?v=20261101b"></script>
+<script src="assets/app.js?v=20261231c"></script>
 <script>
 (function () {
   var T = TS, $ = T.$, sk = 'R';
   var s = T.session(); if (!s || !s.code) { location.href = 'index.html'; return; }
-  T.bar('Reading · Đọc', '<p>Bên trái là bài đọc, bên phải là câu hỏi. Chuyển bài bằng các nút Passage ở phía trên. Trên điện thoại, bấm Bài đọc hoặc Câu hỏi để đổi màn hình.</p>');
+  T.bar('Reading · Đọc', '<p>Bên trái là bài đọc, bên phải là câu hỏi. Chuyển bài bằng các nút Passage ở phía trên. Kéo thanh ở giữa để đổi độ rộng hai cột.</p><p>Tô màu: trên máy tính, bôi đen đoạn văn rồi bấm Tô màu; bấm vào chỗ đã tô để bỏ. Trên điện thoại, bấm nút Tô màu rồi chạm vào câu, chạm lại để bỏ.</p><p> Trên điện thoại, bấm Bài đọc hoặc Câu hỏi để đổi màn hình.</p>');
   var key = T.draftKey(s.code, sk), draft = T.ls(key) || { answers: {}, tab: 0, meta: {} };
-  draft.flags = draft.flags || {};
+  draft.flags = draft.flags || {}; draft.hl = draft.hl || {};
   var answers = draft.answers, ids, timer, submitting = false, ranges = [[1, 13], [14, 26], [27, 40]];
   function save() { T.ls(key, draft); }
   var guard = T.guard({ meta: draft.meta, name: s.name, code: s.code, save: save, onLimit: function (why) { draft.meta.end = why; submit(true); } });
@@ -61,36 +60,43 @@
     var tabs = '', pp = '', qp = '';
     ids.forEach(function (id, i) {
       var it = BANK.R[id];
-      tabs += '<button class="ptab" role="tab" data-i="' + i + '">Passage ' + (i + 1) + '</button>';
+      tabs += '<button class="ptab" role="tab" data-i="' + i + '" aria-label="Passage ' + (i + 1) + '"><span class="lg">Passage </span>' + (i + 1) + '</button>';
       pp += '<article data-i="' + i + '"><p class="small">Reading Passage ' + (i + 1) + ' · Questions ' + ranges[i][0] + ' to ' + ranges[i][1] + '</p><h2>' + T.esc(it.title) + '</h2>';
-      it.paras.forEach(function (p, j) { pp += '<p>' + (it.lettered ? '<span class="pl">' + 'ABCDEFGHIJ'[j] + '</span>' : '') + T.esc(p) + '</p>'; });
+      it.paras.forEach(function (p, j) { pp += '<p>' + (it.lettered ? '<span class="pl">' + 'ABCDEFGHIJ'[j] + '</span>' : '') + '<span class="pt" data-k="' + id + '-' + j + '">' + T.esc(p) + '</span></p>'; });
       pp += '</article>';
       qp += '<section class="qsec" data-i="' + i + '"><h3>Passage ' + (i + 1) + '</h3>' + T.renderGroups(it.groups) + '</section>';
     });
     $('#ptabs').innerHTML = tabs; $('#ppane').innerHTML = pp; $('#qpane').innerHTML = qp;
+    T.highlighter($('#ppane'), draft.hl, save);
     T.restoreAnswers($('#qpane'), answers);
     var upd = T.qnav($('#nums'), answers, 1, 40, function (n) {
       var i = n <= 13 ? 0 : n <= 26 ? 1 : 2; show(i); view('q');
-      var el = document.getElementById('w' + n) || document.getElementById('q' + n); el && el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, draft.flags, save);
+      var el = document.getElementById('w' + n) || document.getElementById('q' + n); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.matches('input,select') && !narrow.matches) el.focus({ preventScroll: true }); }
+    }, draft.flags, save, ranges.map(function (r, i) { return { label: 'Passage ' + (i + 1), from: r[0], to: r[1] }; }));
     T.bindAnswers($('#qpane'), answers, function () { save(); upd(); });
     upd(); $('#qnav').hidden = false;
-    $('#ptabs').onclick = function (e) { var i = e.target.getAttribute('data-i'); if (i !== null) { show(+i); view('p'); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+    $('#ptabs').onclick = function (e) { var b = e.target.closest('[data-i]'); if (b) { show(+b.getAttribute('data-i')); view('p'); window.scrollTo(0, 0); } };
     show(draft.tab || 0);
   }
   function show(i) {
-    draft.tab = i;
+    if (i === draft.tab && shown) return;
+    shown = true; draft.tab = i; pos = { p: 0, q: 0 }; shownView = false;
     T.$$('#ptabs .ptab').forEach(function (b) { b.setAttribute('aria-selected', +b.getAttribute('data-i') === i); });
     T.$$('#ppane article, #qpane .qsec').forEach(function (el) { el.hidden = +el.getAttribute('data-i') !== i; });
     $('#ppane').scrollTop = 0; $('#qpane').scrollTop = 0;
   }
+  var shown = false, pos = { p: 0, q: 0 }, cur = 'p';   // each phone view keeps its own scroll position
   function view(w) {
+    if (narrow.matches) pos[cur] = shownView ? window.scrollY : 0;
+    cur = w; shownView = true;
     if (!narrow.matches) { $('#ppane').hidden = false; $('#qpane').hidden = false; return; }
     $('#ppane').hidden = w !== 'p'; $('#qpane').hidden = w !== 'q';
     $('#vp').setAttribute('aria-selected', w === 'p'); $('#vq').setAttribute('aria-selected', w === 'q');
   }
-  $('#vp').onclick = function () { view('p'); window.scrollTo(0, 0); };
-  $('#vq').onclick = function () { view('q'); window.scrollTo(0, 0); };
+  var shownView = false;
+  $('#vp').onclick = function () { view('p'); window.scrollTo(0, pos.p); };
+  $('#vq').onclick = function () { view('q'); window.scrollTo(0, pos.q); };
+  T.splitter($('.split'));
   narrow.addEventListener && narrow.addEventListener('change', function () { view('p'); });
 
   function submit(auto) {
@@ -101,7 +107,7 @@
       T.submit({ code: s.code, skill: sk, answers: answers, dev: T.dev(), meta: draft.meta }, function (n) { $('#submitBtn').textContent = 'Máy chủ chậm, đang thử lại (' + n + ')...'; }).then(function (r) {
         if (!r.ok) { $('#serr').textContent = T.err(r) + ' Bài làm vẫn được lưu trên máy.'; $('#serr').hidden = false; $('#submitBtn').disabled = false; $('#submitBtn').textContent = 'Gửi lại'; submitting = false; return; }
         T.ls(key, null); T.ls(key + '-t0', null); T.markInfo(sk, 'done', { raw: r.raw, band: r.band });
-        $('#exam').hidden = true; $('#qnav').hidden = true; $('#timer').textContent = 'Xong';
+        T.exam(false); $('#exam').hidden = true; $('#qnav').hidden = true; $('#timer').textContent = 'Xong';
         $('#done').innerHTML = '<div style="display:grid;gap:16px">' + T.resultCard(sk, r, 40) + T.nextStep(sk) + '</div>';
         window.scrollTo(0, 0);
       });
@@ -119,14 +125,14 @@
     T.begin(sk, {
       ready: function (r) {
         ids = r.ids; draft.started = true; save();
-        $('#intro').hidden = true; $('#exam').hidden = false;
+        $('#intro').hidden = true; $('#exam').hidden = false; T.exam(true);
         render(); view('p'); guard.start();
         timer = T.Timer($('#timer'), r.t0 + 60 * 60 * 1000, function () { submit(true); }, 300);
       },
       sync: function (r) { timer && timer.set(r.t0 + 60 * 60 * 1000); },
       wait: function () { $('#begin').textContent = 'Máy chủ chậm, đang thử lại...'; },
       fail: function (r) {
-        timer && timer.stop(); guard.stop(); $('#exam').hidden = true; $('#qnav').hidden = true; $('#intro').hidden = false;
+        timer && timer.stop(); guard.stop(); T.exam(false); $('#exam').hidden = true; $('#qnav').hidden = true; $('#intro').hidden = false;
         $('#begin').disabled = false; $('#begin').textContent = 'Bắt đầu làm bài';
         $('#err').textContent = T.err(r); $('#err').hidden = false;
       }

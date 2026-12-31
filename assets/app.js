@@ -6,6 +6,13 @@
   A.SKVI = { L: 'Nghe', R: 'Đọc', W: 'Viết', S: 'Nói' };
   A.PAGE = { L: 'listening.html', R: 'reading.html', W: 'writing.html', S: 'speaking.html' };
   A.ORDER = ['L', 'R', 'W', 'S'];
+  A.skIcon = function (sk) {
+    var d = { L: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+      R: '<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .500 9 2 2-1.500 5-2 9-2V4c-4 0-7 .500-9 2z"/><path d="M12 6v14"/>',
+      W: '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/>',
+      S: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>' };
+    return '<span class="ico ' + sk + '" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d[sk] + '</svg></span>';
+  };
 
   A.ERR = {
     network: 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.',
@@ -192,12 +199,144 @@
     var eye = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
     h.innerHTML = '<div class="in"><a href="index.html" aria-label="Trang chính"><img class="wm" src="assets/logo-black.png" alt="The Standard." width="760" height="96"></a>' +
       '<div class="row" style="gap:10px;flex-wrap:nowrap;min-width:0"><div class="who"><span class="t">' + A.esc(title || '') + '</span>' + (s.name ? '<b>' + A.esc(s.name) + '</b>' : '') + '</div>' +
-      '<span class="gvio small" id="gvio" hidden></span><button class="hbtn" id="helpBtn" type="button">Trợ giúp</button>' +
-      '<div class="tbox"><div class="timer idle num" id="timer">--:--</div><button class="teye" id="teye" type="button" title="Ẩn hoặc hiện đồng hồ" aria-label="Ẩn hoặc hiện đồng hồ">' + eye + '</button></div></div></div>';
+      '<span class="gvio small" id="gvio" hidden></span><button class="hbtn xonly" id="fsBtn" type="button" title="Đổi cỡ chữ">A<span aria-hidden="true">A</span></button><button class="hbtn" id="helpBtn" type="button" aria-label="Trợ giúp"><span class="lg">Trợ giúp</span><span class="sm" aria-hidden="true">?</span></button>' +
+      '<div class="tbox"><div class="timer idle num" id="timer">--:--</div><button class="teye" id="teye" type="button" title="Ẩn hoặc hiện đồng hồ" aria-label="Ẩn hoặc hiện đồng hồ">' + eye + '</button></div><span id="barSubmit" class="xonly"></span></div></div>';
     document.body.insertBefore(h, document.body.firstChild);
+    A.$$('[data-ic]').forEach(function (x) { x.insertAdjacentHTML('afterbegin', A.skIcon(x.getAttribute('data-ic'))); });
     h.querySelector('#helpBtn').onclick = function () { A.help(helpExtra); };
     h.querySelector('#teye').onclick = function () { A.hideTimer(!A.hideTimer()); var t = document.getElementById('timer'); t && t._tick && t._tick(); };
   };
+  /* ---------- exam screen: plain white full height layout, used only while a skill is being done ---------- */
+  A.exam = function (on) {
+    document.documentElement.classList.toggle('examing', on);
+    var b = document.getElementById('submitBtn'), slot = document.getElementById('barSubmit');
+    if (on && b && slot && b.parentNode !== slot) slot.appendChild(b);
+    var f = document.getElementById('fsBtn');
+    if (f && !f.onclick) { f.onclick = function () { fontSize(fontSize() % 3 + 1); }; }
+    fontSize(fontSize());
+    window.scrollTo(0, 0);
+  };
+  /* text size 1, 2 or 3, remembered in this browser */
+  function fontSize(v) {
+    if (v === undefined) return +ls('ts-ielts-fs') || 1;
+    ls('ts-ielts-fs', v); document.documentElement.setAttribute('data-fs', v);
+    var f = document.getElementById('fsBtn'); if (f) f.setAttribute('aria-label', 'Đổi cỡ chữ, đang ở cỡ ' + v + ' trên 3');
+  }
+  /* drag bar between the two columns (arrow keys work too) */
+  A.splitter = function (split) {
+    var d = document.createElement('div'); d.className = 'divider'; d.tabIndex = 0;
+    d.setAttribute('role', 'separator'); d.setAttribute('aria-orientation', 'vertical'); d.setAttribute('aria-label', 'Kéo để đổi độ rộng hai cột');
+    d.setAttribute('aria-valuemin', 30); d.setAttribute('aria-valuemax', 70);
+    split.insertBefore(d, split.children[1]);
+    function set(v, keep) {
+      v = Math.min(70, Math.max(30, v));
+      document.documentElement.style.setProperty('--sl', v + '%');
+      A.$$('.divider').forEach(function (x) { x.setAttribute('aria-valuenow', Math.round(v)); });
+      if (keep) ls('ts-ielts-split', v);
+      return v;
+    }
+    var cur = set(+ls('ts-ielts-split') || 50);
+    d.addEventListener('pointerdown', function (e) { e.preventDefault(); d.setPointerCapture(e.pointerId); d.classList.add('on'); });
+    d.addEventListener('pointermove', function (e) {
+      if (!d.classList.contains('on')) return;
+      var r = split.getBoundingClientRect(); cur = set((e.clientX - r.left) / r.width * 100);
+    });
+    var end = function () { if (d.classList.contains('on')) { d.classList.remove('on'); set(cur, true); } };
+    d.addEventListener('pointerup', end); d.addEventListener('pointercancel', end);
+    d.addEventListener('dblclick', function () { cur = set(50, true); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); cur = set((+ls('ts-ielts-split') || 50) + (e.key === 'ArrowLeft' ? -3 : 3), true);
+    });
+  };
+  /* Highlighting in the passage. Text blocks are <span class="pt" data-k="key">; store maps a key to [start, end] ranges.
+     Mouse: select text, then press Tô màu. Touch: turn the pen on and tap a sentence, so the phone's own
+     selection menu (search, translate, copy) never opens. */
+  A.highlighter = function (root, store, onChange) {
+    var blocks = A.$$('.pt', root), pend = null;
+    var pop = document.createElement('button'); pop.type = 'button'; pop.className = 'hlpop'; pop.hidden = true; document.body.appendChild(pop);
+    blocks.forEach(function (b) { b._t = b.textContent; paint(b); });
+    function paint(b) {
+      var t = b._t, rs = store[b.dataset.k] || [], h = '', pos = 0;
+      (t.match(/.*?[.!?]["'’”)\]]*(?:\s+(?=[A-Z"'‘“(])|$)|.+$/g) || [t]).forEach(function (sn) {
+        var a = pos, z = pos + sn.length, at = a; pos = z;
+        h += '<span class="sn" data-a="' + a + '" data-z="' + z + '">';
+        rs.forEach(function (r) {
+          var x = Math.max(r[0], a), y = Math.min(r[1], z); if (x >= y) return;
+          h += A.esc(t.slice(at, x)) + '<mark data-a="' + r[0] + '" data-z="' + r[1] + '">' + A.esc(t.slice(x, y)) + '</mark>'; at = y;
+        });
+        h += A.esc(t.slice(at, z)) + '</span>';
+      });
+      b.innerHTML = h;
+    }
+    function covered(k, a, z) { return (store[k] || []).some(function (r) { return r[0] <= a && r[1] >= z; }); }
+    function change(b, a, z, add) {
+      var k = b.dataset.k, out = [];
+      (store[k] || []).forEach(function (r) {
+        if (r[1] < a || r[0] > z) { out.push(r); return; }
+        if (add) { a = Math.min(a, r[0]); z = Math.max(z, r[1]); }
+        else { if (r[0] < a) out.push([r[0], a]); if (r[1] > z) out.push([z, r[1]]); }
+      });
+      if (add) out.push([a, z]);
+      out.sort(function (x, y) { return x[0] - y[0]; });
+      if (out.length) store[k] = out; else delete store[k];
+      paint(b); onChange && onChange();
+    }
+    function hide() { pop.hidden = true; pend = null; }
+    function ask(list, add, x, y) {
+      pend = { list: list, add: add }; pop.textContent = add ? 'Tô màu' : 'Bỏ tô màu'; pop.hidden = false;
+      pop.style.left = Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, x - pop.offsetWidth / 2)) + 'px';
+      pop.style.top = Math.max(64, y - pop.offsetHeight - 10) + 'px';
+    }
+    function selected() {
+      var s = window.getSelection(); if (!s.rangeCount || s.isCollapsed) return [];
+      var g = s.getRangeAt(0), out = [];
+      blocks.forEach(function (b) {
+        if (!g.intersectsNode(b)) return;
+        var r = document.createRange(), a = 0, z = b._t.length;
+        if (b.contains(g.startContainer)) { r.selectNodeContents(b); r.setEnd(g.startContainer, g.startOffset); a = r.toString().length; }
+        if (b.contains(g.endContainer)) { r.selectNodeContents(b); r.setEnd(g.endContainer, g.endOffset); z = r.toString().length; }
+        while (a < z && /\s/.test(b._t[a])) a++;
+        while (z > a && /\s/.test(b._t[z - 1])) z--;
+        if (z > a) out.push([b, a, z]);
+      });
+      return out;
+    }
+    pop.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+    pop.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    pop.onclick = function () {
+      if (pend) pend.list.forEach(function (x) { change(x[0], x[1], x[2], pend.add); });
+      window.getSelection().removeAllRanges(); hide();
+    };
+    document.addEventListener('pointerdown', function (e) { if (e.target !== pop) hide(); });
+    document.addEventListener('scroll', hide, true);
+    document.addEventListener('mouseup', function (e) {
+      if (e.target === pop || !document.documentElement.classList.contains('mouse')) return;
+      setTimeout(function () {
+        var l = selected(), m = e.target.closest && e.target.closest('mark');
+        if (l.length) ask(l, !l.every(function (x) { return covered(x[0].dataset.k, x[1], x[2]); }), e.clientX, e.clientY);
+        else if (m && root.contains(m)) ask([[m.closest('.pt'), +m.dataset.a, +m.dataset.z]], false, e.clientX, e.clientY);
+      }, 0);
+    });
+    var pen = document.createElement('button'); pen.type = 'button'; pen.className = 'penbtn'; pen.setAttribute('aria-pressed', 'false');
+    pen.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-3 3v3h5l1.500-1.500M9 14l8-10 4 3.500-8.500 11z"/></svg><span>Tô màu</span>';
+    root.appendChild(pen);
+    pen.onclick = function () {
+      var on = document.documentElement.classList.toggle('pen');
+      pen.setAttribute('aria-pressed', on); pen.lastChild.textContent = on ? 'Chạm vào câu để tô' : 'Tô màu';
+    };
+    root.addEventListener('click', function (e) {
+      if (!document.documentElement.classList.contains('pen')) return;
+      var n = e.target.closest('.sn'); if (!n) return;
+      var b = n.closest('.pt'), a = +n.dataset.a, z = +n.dataset.z;
+      while (z > a && /\s/.test(b._t[z - 1])) z--;
+      change(b, a, z, !covered(b.dataset.k, a, z));
+    });
+  };
+  function pointerKind(mouse) { document.documentElement.classList.toggle('mouse', mouse); }
+  pointerKind(!!(window.matchMedia && matchMedia('(pointer:fine)').matches));
+  document.addEventListener('pointerdown', function (e) { pointerKind(e.pointerType === 'mouse'); }, true);
+
   A.hideTimer = function (v) { if (v === undefined) return !!ls('ts-ielts-hidetimer'); ls('ts-ielts-hidetimer', v ? 1 : null); };
 
   /* countdown; the clock can be hidden but always shows in the last 5 minutes */
@@ -254,7 +393,11 @@
     document.addEventListener('fullscreenchange', onFS); document.addEventListener('webkitfullscreenchange', onFS);
     var typing = function (t) { return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT'); };
     ['copy', 'cut', 'paste', 'contextmenu', 'dragstart', 'drop'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (on) e.preventDefault(); }); });
-    document.addEventListener('selectstart', function (e) { if (on && !typing(e.target)) e.preventDefault(); });
+    document.addEventListener('selectstart', function (e) { 
+      var n = e.target.nodeType === 3 ? e.target.parentNode : e.target;
+      var passage = document.documentElement.classList.contains('mouse') && n.closest && n.closest('.pt');   // for highlighting; copying stays blocked
+      if (on && !typing(e.target) && !passage) e.preventDefault();
+    });
     document.addEventListener('keydown', function (e) {
       if (!on) return;
       var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
@@ -284,7 +427,7 @@
   A.HELP_RULES = '<ul class="clean"><li>Bài làm ở chế độ toàn màn hình. Thoát toàn màn hình, chuyển tab hoặc chuyển sang ứng dụng khác đều bị tính là một lần vi phạm.</li>' +
     '<li>Vi phạm 3 lần, bài tự động nộp (phần Nói chỉ cảnh báo và ghi lại).</li><li>Tải lại trang cũng bị tính là một lần vi phạm. Đồng hồ vẫn chạy.</li>' +
     '<li>Không sao chép, dán, chuột phải hay chụp màn hình trong lúc làm bài.</li>' +
-    '<li>Bấm vào số câu ở thanh dưới cùng để đến câu đó. Bấm nút Gắn cờ để đánh dấu câu đang làm cần xem lại; câu gắn cờ có góc đỏ.</li>' +
+    '<li>Bấm nút A ở thanh trên để đổi cỡ chữ (3 cỡ).</li><li>Bấm vào số câu ở thanh dưới cùng để đến câu đó. Trên điện thoại, bấm vào ô Câu ở giữa để mở danh sách đủ 40 câu. Bấm nút Gắn cờ để đánh dấu câu đang làm cần xem lại; câu gắn cờ có góc đỏ.</li>' +
     '<li>Biểu tượng con mắt cạnh đồng hồ dùng để ẩn hoặc hiện thời gian. Khi còn dưới 5 phút, đồng hồ luôn hiện.</li></ul>';
   A.help = function (extra) {
     var ov = document.createElement('div'); ov.className = 'ov';
@@ -399,32 +542,63 @@
   };
   A.answered = function (answers, q) { return !!(answers[q] && String(answers[q]).trim()); };
 
-  /* Question numbers at the bottom. flags (optional) keeps the questions marked for review;
-     the Gắn cờ button marks the question the student is on (last answer box touched or number tapped). */
-  A.qnav = function (holder, answers, from, to, onJump, flags, onFlag) {
-    var h = '', cur = from;
-    for (var i = from; i <= to; i++) h += '<a href="#w' + i + '" data-n="' + i + '">' + i + '</a>';
+  /* Question numbers at the bottom, grouped by part (parts: [{ label, from, to }]).
+     Wide screens show every number in one row. Narrow screens show the current question with
+     previous and next buttons, and open the full list on tap.
+     flags (optional) keeps the questions marked for review; the flag button marks the question
+     the student is on (last answer box touched or number tapped). */
+  A.qnav = function (holder, answers, from, to, onJump, flags, onFlag, parts) {
+    var nav = holder.parentNode, cur = from, h = '';
+    parts = parts || [{ label: 'Câu', from: from, to: to }];
+    parts.forEach(function (p) {
+      h += '<div class="qg" style="--n:' + (p.to - p.from + 1) + '"><button type="button" class="ql" data-n="' + p.from + '">' + A.esc(p.label) + '<span class="qc num"></span></button><div class="qs">';
+      for (var i = p.from; i <= p.to; i++) h += '<a href="#w' + i + '" data-n="' + i + '">' + i + '</a>';
+      h += '</div></div>';
+    });
     holder.innerHTML = h;
+    var ar = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    var mini = document.createElement('div'); mini.className = 'qmini';
+    mini.innerHTML = '<button type="button" class="qar" data-d="-1" aria-label="Câu trước">' + ar('M15 5l-7 7 7 7') + '</button><button type="button" class="qopen" aria-expanded="false" aria-controls="' + holder.id + '"></button><button type="button" class="qar" data-d="1" aria-label="Câu sau">' + ar('M9 5l7 7-7 7') + '</button>';
+    nav.insertBefore(mini, holder);
+    var open = mini.querySelector('.qopen');
+    function sheet(v) { nav.classList.toggle('open', v); open.setAttribute('aria-expanded', v); }
+    open.onclick = function () { sheet(!nav.classList.contains('open')); };
+    document.addEventListener('pointerdown', function (e) { if (!nav.contains(e.target)) sheet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet(false); });
+    function go(n) { cur = Math.min(to, Math.max(from, n)); sheet(false); update(); onJump && onJump(cur); }
+    mini.addEventListener('click', function (e) { var b = e.target.closest('.qar'); if (b) go(cur + (+b.getAttribute('data-d'))); });
     var fb = null;
     if (flags) {
       fb = document.createElement('button'); fb.type = 'button'; fb.className = 'qflag';
-      holder.parentNode.insertBefore(fb, holder.nextSibling);
+      nav.insertBefore(fb, holder.nextSibling);
       fb.onclick = function () { flags[cur] = !flags[cur]; if (!flags[cur]) delete flags[cur]; onFlag && onFlag(); update(); };
-      document.addEventListener('focusin', function (e) { var q = e.target.getAttribute && e.target.getAttribute('data-q'); if (q) { cur = +q; update(); } });
-      document.addEventListener('change', function (e) { var q = e.target.getAttribute && e.target.getAttribute('data-q'); if (q) { cur = +q; update(); } });
     }
+    ['focusin', 'change'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) { var q = e.target.getAttribute && e.target.getAttribute('data-q'); if (q) { cur = +q; update(); } });
+    });
     holder.addEventListener('click', function (e) {
-      var n = e.target.getAttribute('data-n'); if (!n) return;
-      e.preventDefault(); cur = +n; update(); onJump && onJump(+n);
+      var n = e.target.closest('[data-n]'); if (!n) return;
+      e.preventDefault(); go(+n.getAttribute('data-n'));
     });
     function update() {
-      A.$$('a', holder).forEach(function (a) {
-        var n = a.getAttribute('data-n');
-        a.classList.toggle('on', A.answered(answers, n));
-        if (flags) { a.classList.toggle('flag', !!flags[n]); a.classList.toggle('cur', +n === cur); }
+      var total = 0;
+      A.$$('.qg', holder).forEach(function (g, i) {
+        var p = parts[i], c = 0;
+        for (var q = p.from; q <= p.to; q++) if (A.answered(answers, q)) c++;
+        total += c; g.classList.toggle('act', cur >= p.from && cur <= p.to);
+        g.querySelector('.qc').textContent = c + '/' + (p.to - p.from + 1);
       });
-      if (fb) fb.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg> ' + (flags[cur] ? 'Bỏ cờ câu ' : 'Gắn cờ câu ') + cur;
-      if (fb) fb.classList.toggle('on', !!flags[cur]);
+      A.$$('a', holder).forEach(function (a) {
+        var n = +a.getAttribute('data-n'), on = A.answered(answers, n), f = !!(flags && flags[n]);
+        a.classList.toggle('on', on); a.classList.toggle('flag', f); a.classList.toggle('cur', n === cur);
+        a.setAttribute('aria-label', 'Câu ' + n + (on ? ', đã trả lời' : ', chưa trả lời') + (f ? ', đã gắn cờ' : ''));
+        if (n === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      open.innerHTML = '<b>Câu ' + cur + '</b><span class="num">Đã làm ' + total + '/' + (to - from + 1) + '</span>';
+      if (fb) {
+        fb.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg><span>' + (flags[cur] ? 'Bỏ cờ' : 'Gắn cờ') + '</span>';
+        fb.setAttribute('aria-label', (flags[cur] ? 'Bỏ cờ câu ' : 'Gắn cờ câu ') + cur); fb.classList.toggle('on', !!flags[cur]);
+      }
     }
     return update;
   };

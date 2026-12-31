@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4e6cf">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=20261101b">
+<link rel="stylesheet" href="assets/app.css?v=20261231c">
 <style>
 .tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
 .tbl th,.tbl td{border-bottom:1px solid var(--sand);padding:8px 10px;text-align:left;vertical-align:top}
@@ -36,6 +36,79 @@
 .wsum{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:#fff;border:1px solid var(--sand);border-radius:14px;padding:10px 14px}
 .wsum>b{font:800 18px var(--display);letter-spacing:.02em}
 @media (min-width:900px){.grid2{grid-template-columns:1fr 1fr}}
+#views{gap:4px;flex-wrap:nowrap}
+#views .ptab{border:0;border-radius:10px;font:600 16px var(--sans);letter-spacing:0;text-transform:none;padding:0 14px;white-space:nowrap}
+#views .ptab[aria-selected="true"]{background:var(--cocoa)}
+.tbl th{font:600 14px var(--sans);letter-spacing:0;text-transform:none}
+.chip{white-space:nowrap}
+.dlrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
+.dlrow summary{min-height:36px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
+.dlrow details{flex:1 1 200px}
+@media (max-width:560px){#views .ptab{font-size:15px;padding:0 10px}#tbl .chip{padding:2px 7px;font-size:12px}}
+/* list */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tools .seg{margin:0;background:#ead9bb}
+.find{display:flex;gap:8px;flex:0 1 420px;min-width:0}
+.find .input{min-height:44px;border-width:1.5px;border-color:var(--sand);min-width:0;flex:1}
+.find .sel{border:1.5px solid var(--sand);max-width:45%}
+.sm{min-height:40px!important;padding:0 14px!important;font-size:15px!important;white-space:nowrap}
+#tbl{min-width:0}
+#tbl td{vertical-align:middle;padding:10px}
+.tbl .nmb{border:0;background:none;padding:0;font-weight:600;font-size:16px;text-align:left;cursor:pointer;color:var(--cocoa)}
+#tbl tbody tr:hover{background:#fff}
+.tbl tbody tr:hover .nmb{color:var(--cobalt);text-decoration:underline}
+#tbl .act{text-align:right}
+/* code lists */
+.lst{min-width:0}.lst td{vertical-align:middle}.lst .act{text-align:right}
+.codeb{letter-spacing:.06em;font-size:16px}.chips{display:flex;flex-wrap:wrap;gap:4px}
+.create .row .btn{min-height:44px;padding:0 16px;font-size:15px}
+/* one student */
+.dhead{display:grid;gap:12px}
+.dtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.dname{font:800 34px/1.1 var(--display)}
+.dtabs{margin:0;background:#ead9bb;width:100%;flex-wrap:nowrap;overflow-x:auto}
+.dtabs button{flex:1 0 auto;display:grid;gap:0;justify-items:center;line-height:1.25;padding:8px 12px;min-width:88px}
+.dtabs button span{font-size:13px;font-weight:400;color:var(--mocha)}
+.dtabs button .todo{color:#8a3c0c;font-weight:600}
+.sect{display:grid;gap:16px}
+.sect[hidden]{display:none}
+.sect>.dtop h2{font-size:28px}
+.mark{display:grid;gap:18px}
+.mark+.mark{border-top:1px solid var(--sand);padding-top:18px}
+.mark>*{min-width:0}
+.mark .wgrid{grid-template-columns:1fr;gap:0}
+.mark .wcard{padding:14px 16px;gap:6px;border-radius:12px}
+.mark .wcell{border-top:1px solid var(--sand);padding:12px 0}
+.mark .wcell:last-child{padding-bottom:0}
+.mark .wtile,.mark .wtile.set{display:flex;align-items:center;justify-content:space-between;border:0;background:none;padding:0;font-size:16px}
+.mark .wtile .wname{color:var(--cocoa)}
+.mark .wtile .sel{width:92px;flex:none}
+.mark .wtile.set .sel{border-color:var(--cobalt);background:#eef3fd;color:var(--cobalt)}
+.mark .wdesc{font-size:14px;line-height:1.45}
+.mark .essay-view{max-height:none}
+.save{display:grid;gap:12px;background:#fff;border:1px solid var(--sand);border-radius:12px;padding:16px}
+.save .wsum{border:0;padding:0;background:none}
+@media (min-width:1000px){.mark{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+  .mark>.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+@media (max-width:760px){
+  #tbl thead{display:none}
+  #tbl,#tbl tbody{display:block}
+  #tbl tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;padding:14px 0;border-bottom:1px solid var(--sand)}
+  #tbl td{border:0;padding:0;font-size:15px}
+  #tbl td:first-child{grid-column:1/-1}
+  #tbl td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mocha)}
+  #tbl td[data-l="Overall"],#tbl td[data-l="Rời trang"]{grid-column:span 2;margin-top:6px}
+  #tbl td:empty{display:none}
+  #tbl .act{grid-column:1/-1;text-align:left;margin-top:6px}
+  #tbl td[colspan]{grid-column:1/-1}
+  .lst thead{display:none}.lst,.lst tbody{display:block}
+  .lst tr{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 0;border-bottom:1px solid var(--sand)}
+  .lst td{border:0;padding:0}.lst td:first-child,.lst td[data-l="Tiến độ"],.lst td[data-l="Khóa gợi ý"],.lst .act{flex:1 1 100%;text-align:left}
+  .lst td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mocha)}
+  .lst td:empty{display:none}
+  .find{flex:1 1 100%}
+  .tools .seg{width:100%;flex-wrap:nowrap;overflow-x:auto}.tools .seg button{padding:0 10px;flex:1 0 auto;font-size:15px}
+}
 iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px;background:#fff}
 </style>
 <link rel="preconnect" href="https://script.google.com">
@@ -54,36 +127,42 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
 
   <div id="app" hidden style="display:grid;gap:16px">
     <div class="row" style="justify-content:space-between">
-      <div class="ptabs" role="tablist"><button class="ptab" data-v="list" aria-selected="true">Học viên</button><button class="ptab" data-v="codes" aria-selected="false">Mã vào thi</button><button class="ptab" data-v="entry" aria-selected="false">Kiểm tra đầu vào</button></div>
-      <div class="row"><span class="small" id="upd"></span><button class="btn ghost" id="reload">Tải lại</button></div>
+      <div class="ptabs" id="views" role="tablist"><button class="ptab" data-v="list" aria-selected="true">Học viên</button><button class="ptab" data-v="codes" aria-selected="false">Mã vào thi</button><button class="ptab" data-v="entry" aria-selected="false">Kiểm tra đầu vào</button></div>
+      <div class="row"><span class="small" id="upd"></span><button class="btn ghost sm" id="reload">Tải lại</button></div>
     </div>
 
     <section id="vlist" style="display:grid;gap:16px">
-      <div class="card scroll"><table class="tbl" id="tbl"><thead><tr><th>Họ tên</th><th>Lớp</th><th>Mã</th><th>Nghe</th><th>Đọc</th><th>Viết</th><th>Nói</th><th>Overall</th><th>Rời trang</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div id="lwrap" style="display:grid;gap:14px">
+        <div class="tools">
+          <div class="seg" id="flt" role="group" aria-label="Lọc học viên"></div>
+          <div class="find"><input class="input" id="q" type="search" placeholder="Tìm tên hoặc mã" aria-label="Tìm tên hoặc mã"><select class="sel" id="fcls" aria-label="Lớp"></select></div>
+        </div>
+        <div class="card"><table class="tbl" id="tbl"><thead><tr><th>Học viên</th><th>Nghe</th><th>Đọc</th><th>Viết</th><th>Nói</th><th>Overall</th><th>Rời trang</th><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
       <div id="detail"></div>
     </section>
 
     <section id="vcodes" hidden style="display:grid;gap:16px">
-      <div class="card" style="display:grid;gap:10px">
+      <div class="card create" style="display:grid;gap:10px">
         <h2>Tạo mã vào thi</h2>
         <p class="small">Mỗi dòng một học viên, theo dạng: Họ và tên, Lớp. Mỗi học viên nhận một mã và một bộ đề chọn ngẫu nhiên.</p>
-        <textarea class="essay" id="names" style="min-height:140px" placeholder="Nguyễn Văn An, IELTS T10&#10;Trần Thị Bình, IELTS T10"></textarea>
+        <textarea class="essay" id="names" style="min-height:96px" placeholder="Nguyễn Văn An, IELTS T10&#10;Trần Thị Bình, IELTS T10"></textarea>
         <div class="row"><button class="btn blue" id="create">Tạo mã</button><button class="btn ghost" id="csv">Xuất CSV danh sách mã</button><button class="btn ghost" id="copy">Sao chép danh sách để gửi Zalo</button></div>
         <p class="msg" id="cmsg" hidden></p>
       </div>
-      <div class="card scroll"><table class="tbl" id="ctbl"><thead><tr><th>Họ tên</th><th>Lớp</th><th>Mã</th><th>Đề được giao</th><th>Trạng thái</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="card"><table class="tbl lst" id="ctbl"><thead><tr><th>Học viên</th><th>Mã</th><th>Tiến độ</th><th>Đề được giao</th><th></th></tr></thead><tbody></tbody></table></div>
     </section>
 
     <section id="ventry" hidden style="display:grid;gap:16px">
       <p class="msg err" id="eerr" hidden></p>
-      <div class="card" style="display:grid;gap:10px">
+      <div class="card create" style="display:grid;gap:10px">
         <h2>Tạo mã kiểm tra đầu vào</h2>
         <p class="small">Mỗi dòng một học viên, theo dạng: Họ và tên, ghi chú (ví dụ số điện thoại, đối tượng, mục tiêu). Bài kiểm tra 60 phút, mỗi mã làm một lần.</p>
-        <textarea class="essay" id="enames" style="min-height:120px" placeholder="Nguyễn Văn An, 0901234567, sinh viên, IELTS&#10;Trần Thị Bình, 0912345678, người đi làm"></textarea>
+        <textarea class="essay" id="enames" style="min-height:96px" placeholder="Nguyễn Văn An, 0901234567, sinh viên, IELTS&#10;Trần Thị Bình, 0912345678, người đi làm"></textarea>
         <div class="row"><button class="btn blue" id="ecreate">Tạo mã</button><button class="btn ghost" id="ecopy">Sao chép danh sách để gửi Zalo</button><button class="btn ghost" id="ecsv">Xuất CSV kết quả</button><button class="btn ghost" id="ereload">Tải lại</button></div>
         <p class="msg" id="emsg" hidden></p>
       </div>
-      <div class="card scroll"><table class="tbl" id="etbl"><thead><tr><th>Họ tên</th><th>Ghi chú</th><th>Mã</th><th>Trạng thái</th><th>CEFR</th><th>Phần A</th><th>Nghe</th><th>Đọc</th><th>Tổng</th><th>Khóa gợi ý</th><th>Vi phạm</th></tr></thead><tbody></tbody></table></div>
+      <div class="card"><table class="tbl lst" id="etbl"><thead><tr><th>Học viên</th><th>Trạng thái</th><th>CEFR</th><th>Phần A</th><th>Nghe</th><th>Đọc</th><th>Tổng</th><th>Khóa gợi ý</th><th>Vi phạm</th></tr></thead><tbody></tbody></table></div>
       <div id="edetail"></div>
     </section>
   </div>
@@ -91,9 +170,9 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
 <script src="assets/content.js?v=20261102a"></script>
 <script src="assets/descriptors.js?v=20261101b"></script>
 <script src="assets/descriptors-vi.js?v=20261101b"></script>
-<script src="assets/app.js?v=20261101b"></script>
+<script src="assets/app.js?v=20261231c"></script>
 <script src="assets/entry-content.js?v=20261101c"></script>
-<script src="assets/entry-dashboard.js?v=20261101c"></script>
+<script src="assets/entry-dashboard.js?v=20261231b"></script>
 <script>
 (function () {
   var T = TS, $ = T.$, KEY = '', rows = [], pick = null, flash = '';
@@ -120,12 +199,12 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
   function descFrom(tbl, v) { return T.bandDesc(tbl, v); }
   function descHTML(t, k, v) { return window.BAND_DESC ? descFrom(BAND_DESC['t' + t][k], v) : ''; }
   function critHelp() {
-    return '<div class="dlhead" style="margin-bottom:6px"><span class="small">Ngôn ngữ mô tả band <span class="dl-vi">(bản dịch tham khảo)</span></span>' + (T.dlToggle ? T.dlToggle() : '') + '</div><details class="small"><summary>Cách dùng 4 tiêu chí</summary><ul style="margin:6px 0 0;padding-left:20px;list-style:revert">' +
+    return '<div class="dlrow"><details class="small"><summary>Cách dùng 4 tiêu chí</summary><ul style="margin:6px 0 0;padding-left:20px;list-style:revert">' +
       '<li>Mỗi tiêu chí chấm band 0 đến 9, có thể chấm nửa band (ví dụ 6.5). Điểm Task là trung bình 4 tiêu chí, làm tròn đến 0.5 gần nhất. Task 2 tính gấp đôi Task 1 khi ra band Viết.</li>' +
       '<li>Dưới mỗi ô là mô tả của band đang chọn, lấy từ bảng Writing Band Descriptors (public version) của IELTS, phần Academic. Khi chọn nửa band, trang hiện mô tả của hai band liền kề.</li>' +
       '<li>Task 1 chấm Task Achievement, Task 2 chấm Task Response. Ba tiêu chí còn lại giống nhau ở hai Task.</li>' +
       '<li>Band 0: không dự thi, không làm bài, hoặc chép lại một bài đã học thuộc.</li>' +
-      '<li>Theo bản cập nhật 05/2023 của IELTS, bài từ 20 từ trở xuống được chấm Band 1.</li></ul></details>';
+      '<li>Theo bản cập nhật 05/2023 của IELTS, bài từ 20 từ trở xuống được chấm Band 1.</li><li>Mô tả tiếng Việt là bản dịch tham khảo, bản tiếng Anh mới là bản gốc.</li></ul></details>' + (T.dlToggle ? T.dlToggle() : '') + '</div>';
   }
 
   var ss = function (k, v) { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k) || 'null'); sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
@@ -144,13 +223,63 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
   $('#enter').onclick = enter; $('#key').addEventListener('keydown', function (e) { if (e.key === 'Enter') enter(); });
   if (KEY) { var cachedRows = ss('ts-ielts-tlist'); if (cachedRows) { rows = cachedRows; showApp(); draw('Danh sách đã lưu, đang cập nhật...'); } enter(); }
 
-  T.$('.ptabs').onclick = function (e) {
+  T.$('#views').onclick = function (e) {
     var v = e.target.getAttribute('data-v'); if (!v) return;
-    T.$$('.ptabs .ptab').forEach(function (x) { x.setAttribute('aria-selected', x.getAttribute('data-v') === v); });
+    if (v !== 'list' && isDirty() && !window.confirm(LOSE)) return;
+    if (v !== 'list') { clearDirty(); }
+    T.$$('#views .ptab').forEach(function (x) { x.setAttribute('aria-selected', x.getAttribute('data-v') === v); });
     $('#vlist').hidden = v !== 'list'; $('#vcodes').hidden = v !== 'codes'; $('#ventry').hidden = v !== 'entry';
     if (v === 'entry' && window.TSEntry) TSEntry.open(KEY);
   };
   $('#reload').onclick = function () { load(); if (pick) open(pick); };
+
+  /* list filters */
+  var flt = 'all', FL = [['all', 'Tất cả'], ['wait', 'Chờ chấm'], ['run', 'Đang làm'], ['done', 'Đủ điểm']];
+  function waits(x) { return ['W', 'S'].filter(function (k) { return (x.st[k] || {}).s === 'done' && !(x[k] && typeof x[k].band === 'number'); }); }
+  function kind(x, f) {
+    if (f === 'wait') return waits(x).length > 0;
+    if (f === 'run') return T.ORDER.some(function (k) { return (x.st[k] || {}).s === 'started'; });
+    if (f === 'done') return typeof x.overall === 'number';
+    return true;
+  }
+  function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+  function shown() {
+    var q = norm($('#q').value.trim()), c = $('#fcls').value;
+    return rows.filter(function (x) { return kind(x, flt) && (!c || x.cls === c) && (!q || norm(x.name + ' ' + x.code).indexOf(q) > -1); });
+  }
+  $('#flt').onclick = function (e) { var b = e.target.closest('[data-f]'); if (b) { flt = b.getAttribute('data-f'); draw(); } };
+  $('#q').oninput = $('#fcls').onchange = function () { draw(); };
+
+  /* marks or comments typed but not saved yet, per skill */
+  var dirty = {}, LOSE = 'Điểm hoặc nhận xét vừa nhập chưa được lưu. Bạn vẫn muốn rời khỏi học viên này?';
+  function isDirty() { return !!(dirty.W || dirty.S); }
+  function clearDirty() { dirty = {}; }
+  ['input', 'change'].forEach(function (ev) {
+    $('#detail').addEventListener(ev, function (e) { var s = e.target.closest('[data-sk]'); if (s && /TEXTAREA|SELECT/.test(e.target.tagName)) dirty[s.getAttribute('data-sk')] = true; });
+  });
+  window.addEventListener('beforeunload', function (e) { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+  var dtab = null, listY = 0;
+  function pickStudent(code, tab) {
+    if (code !== pick && isDirty() && !window.confirm(LOSE)) return;
+    if (!pick) listY = window.scrollY;
+    clearDirty(); pick = code; dtab = tab || null; $('#lwrap').hidden = true; window.scrollTo(0, 0); open(code);
+  }
+  function back() {
+    if (isDirty() && !window.confirm(LOSE)) return;
+    clearDirty(); pick = null; $('#detail').innerHTML = ''; $('#lwrap').hidden = false; draw(); window.scrollTo(0, listY);
+  }
+  function setTab(sk) {
+    dtab = sk;
+    T.$$('#detail [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === sk); });
+    T.$$('#detail .sect').forEach(function (x) { x.hidden = x.getAttribute('data-sk') !== sk; });
+  }
+  $('#detail').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-back')) back();
+    else if (b.hasAttribute('data-tab')) setTab(b.getAttribute('data-tab'));
+    else if (b.hasAttribute('data-next')) pickStudent(b.getAttribute('data-next'));
+    else if (b.hasAttribute('data-link')) copyLink(b);
+  });
 
   function cell(r, sk) {
     var st = (r.st[sk] || {}).s || 'open', x = r[sk];
@@ -169,25 +298,33 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
   }
   function draw(note) {
       $('#upd').textContent = note || ((flash ? flash + ' · ' : '') + 'Cập nhật lúc ' + new Date().toLocaleTimeString('vi-VN')); flash = '';
-      var h = '';
-      rows.forEach(function (x) {
-        var blur = ['L', 'R', 'W'].reduce(function (a, k) { return a + ((x[k] && x[k].blur) || 0); }, 0);
-        h += '<tr data-code="' + x.code + '"' + (x.code === pick ? ' class="pick"' : '') + '><td><b>' + T.esc(x.name) + '</b></td><td>' + T.esc(x.cls) + '</td><td class="num">' + x.code + '</td><td>' + cell(x, 'L') + '</td><td>' + cell(x, 'R') + '</td><td>' + cell(x, 'W') + '</td><td>' + cell(x, 'S') + '</td><td><b>' + (typeof x.overall === 'number' ? x.overall.toFixed(1) : '') + '</b>' + (T.cefr && T.cefr(x.overall) ? ' <span class="small">' + T.cefr(x.overall) + '</span>' : '') + '</td><td>' + (blur ? blur + ' lần' : '') + '</td><td>' + (x.overall != null ? '<button class="btn ghost" style="min-height:36px;padding:0 12px;white-space:nowrap" data-link="' + x.code + '">Copy link</button>' : '') + '</td></tr>';
+      var h = '', cl = $('#fcls').value, list, cls = rows.map(function (x) { return x.cls; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).sort();
+      $('#fcls').innerHTML = '<option value="">Mọi lớp</option>' + cls.map(function (v) { return '<option value="' + T.esc(v) + '">' + T.esc(v) + '</option>'; }).join('');
+      $('#fcls').value = cls.indexOf(cl) > -1 ? cl : '';
+      $('#flt').innerHTML = FL.map(function (f) { return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (f[0] === flt) + '">' + f[1] + ' <span class="num">' + rows.filter(function (x) { return kind(x, f[0]); }).length + '</span></button>'; }).join('');
+      list = shown();
+      list.forEach(function (x) {
+        var blur = ['L', 'R', 'W'].reduce(function (a, k) { return a + ((x[k] && x[k].blur) || 0); }, 0), w = waits(x);
+        var act = w.length ? '<button class="btn blue sm" data-grade="' + w[0] + '">Chấm ' + w.map(function (k) { return T.SKVI[k]; }).join(', ') + '</button>' : x.overall != null ? '<button class="btn ghost sm" data-link="' + x.code + '">Copy link</button>' : '';
+        h += '<tr data-code="' + x.code + '"><td><button type="button" class="nmb">' + T.esc(x.name) + '</button><div class="small">' + (x.cls ? T.esc(x.cls) + ' · ' : '') + '<span class="num">' + x.code + '</span></div></td>' +
+          T.ORDER.map(function (k) { return '<td data-l="' + T.SKVI[k] + '">' + cell(x, k) + '</td>'; }).join('') +
+          '<td data-l="Overall">' + (typeof x.overall === 'number' ? '<b style="font-size:18px">' + x.overall.toFixed(1) + '</b>' + (T.cefr && T.cefr(x.overall) ? ' <span class="small">' + T.cefr(x.overall) + '</span>' : '') : '') + '</td><td data-l="Rời trang">' + (blur ? blur + ' lần' : '') + '</td><td class="act">' + act + '</td></tr>';
       });
-      $('#tbl tbody').innerHTML = h || '<tr><td colspan="10" class="small">Chưa có học viên. Tạo mã ở tab Mã vào thi.</td></tr>';
+      $('#tbl tbody').innerHTML = h.replace(/<td data-l="(Overall|Rời trang)"><\/td>/g, '<td></td>') || '<tr><td colspan="8" class="small">' + (rows.length ? 'Không có học viên nào khớp bộ lọc.' : 'Chưa có học viên. Tạo mã ở tab Mã vào thi.') + '</td></tr>';
       var c = '';
       rows.forEach(function (x) {
         var asg = x.asg ? [].concat(x.asg.L, x.asg.R, x.asg.W, x.asg.S).join(' ') : '';
-        var st = T.ORDER.map(function (k) { var v = (x.st[k] || {}).s || 'open'; return T.SKVI[k] + ': ' + (v === 'open' ? 'chưa mở' : v === 'started' ? 'đang làm' : 'đã nộp'); }).join(' · ');
-        c += '<tr><td>' + T.esc(x.name) + '</td><td>' + T.esc(x.cls) + '</td><td class="num"><b>' + x.code + '</b></td><td class="small">' + asg + '</td><td class="small">' + st + '</td><td><button class="btn ghost" style="min-height:36px;padding:0 12px" data-del="' + x.code + '">Xóa</button></td></tr>';
+        var st = T.ORDER.map(function (k) { var v = (x.st[k] || {}).s || 'open'; return '<span class="chip ' + (v === 'open' ? '' : v === 'started' ? 'run' : 'ok') + '">' + T.SKVI[k] + (v === 'open' ? '' : v === 'started' ? ': đang làm' : ': đã nộp') + '</span>'; }).join(' ');
+        c += '<tr><td><b>' + T.esc(x.name) + '</b><div class="small">' + T.esc(x.cls) + '</div></td><td data-l="Mã" class="num"><b class="codeb">' + x.code + '</b></td><td data-l="Tiến độ"><div class="chips">' + st + '</div></td><td data-l="Đề được giao" class="small">' + asg + '</td><td class="act"><button class="btn ghost sm" data-del="' + x.code + '">Xóa</button></td></tr>';
       });
-      $('#ctbl tbody').innerHTML = c;
+      $('#ctbl tbody').innerHTML = c || '<tr><td colspan="5" class="small">Chưa có mã nào. Nhập danh sách ở ô phía trên.</td></tr>';
   }
   function rowOf(code) { return rows.filter(function (x) { return x.code === code; })[0]; }
   function saved(code, skill, band, x) {   // update the table without reloading the whole list
     var r = rowOf(code);
     if (r) { r[skill] = Object.assign({}, r[skill] || {}, { band: band }); r.overall = x.overall; ss('ts-ielts-tlist', rows); }
     flash = 'Đã lưu điểm ' + (skill === 'W' ? 'Viết' : 'Nói'); draw();
+    var tb = pick === code && $('#detail [data-tab="' + skill + '"] span'); if (tb) { tb.className = ''; tb.textContent = 'Band ' + T.bandText(band); }
   }
   function resultLink(code) { return new URL('result.html?code=' + encodeURIComponent(code), location.href).href; }
   function copyText(t) {
@@ -195,17 +332,18 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacy(); });
     return Promise.resolve(legacy());
   }
+  function copyLink(lb) {
+    var url = resultLink(lb.getAttribute('data-link')), old = lb.textContent;
+    copyText(url).then(function (ok) {
+      if (ok) { lb.textContent = 'Đã copy'; setTimeout(function () { lb.textContent = old === 'Đã copy' ? 'Copy link' : old; }, 1800); }
+      else window.prompt('Sao chép link kết quả:', url);
+    });
+  }
   $('#tbl').onclick = function (e) {
-    var lb = e.target.closest('button[data-link]');
-    if (lb) {
-      var code = lb.getAttribute('data-link'), url = resultLink(code);
-      copyText(url).then(function (ok) {
-        if (ok) { lb.textContent = 'Đã copy'; setTimeout(function () { lb.textContent = 'Copy link'; }, 1800); }
-        else window.prompt('Sao chép link kết quả:', url);
-      });
-      return;
-    }
-    var tr = e.target.closest('tr[data-code]'); if (tr) { pick = tr.getAttribute('data-code'); T.$$('#tbl tr').forEach(function (x) { x.classList.toggle('pick', x === tr); }); open(pick); } };
+    var lb = e.target.closest('button[data-link]'); if (lb) { copyLink(lb); return; }
+    var tr = e.target.closest('tr[data-code]'), g = e.target.closest('[data-grade]');
+    if (tr) pickStudent(tr.getAttribute('data-code'), g && g.getAttribute('data-grade'));
+  };
 
   function ansGrid(sk, ids, rec) {
     if (!rec) return '<p class="small">Chưa nộp.</p>';
@@ -214,14 +352,14 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
     return h + '</div>';
   }
   function open(code) {
-    if (details[code]) show(details[code]); else $('#detail').innerHTML = '<p class="small">Đang tải bài làm...</p>';
+    if (details[code]) show(details[code]); else $('#detail').innerHTML = '<div class="sect"><div><button class="btn ghost sm" data-back>‹ Danh sách</button></div><p class="small">Đang tải bài làm...</p></div>';
     tapi('tGet', { code: code }).then(function (r) {
       if (pick !== code) return;
-      if (!r.ok) { $('#detail').innerHTML = '<p class="msg err">' + T.err(r) + '</p>'; return; }
+      if (!r.ok) { if (!details[code]) $('#detail').innerHTML = '<div class="sect"><div><button class="btn ghost sm" data-back>‹ Danh sách</button></div><p class="msg err">' + T.esc(T.err(r)) + '</p></div>'; return; }
       var same = details[code] && JSON.stringify(details[code]) === JSON.stringify(r);
       details[code] = r;
       var typing = document.activeElement && /TEXTAREA|SELECT/.test(document.activeElement.tagName) && $('#detail').contains(document.activeElement);
-      if (!same && !typing) show(r);
+      if (!same && !typing && !isDirty()) show(r);
     });
   }
   /* The questions the student was asked, so the marker can read them next to each recording. */
@@ -236,25 +374,35 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
   function show(r) {
       var code = r.code;
       var d = r.data, a = d.asg || {}, h = '';
-      h += '<section class="card" style="display:grid;gap:8px"><h2>' + T.esc(r.name) + ' <span class="small">' + T.esc(r.cls) + ' · ' + r.code + '</span></h2><p class="small">Đề: Nghe ' + (a.L || []).join(', ') + ' · Đọc ' + (a.R || []).join(', ') + ' · Viết ' + (a.W || []).join(', ') + ' · Nói ' + (a.S || []).join(', ') + '</p>' +
-        '<p><b>Overall: ' + (typeof r.overall === 'number' ? r.overall.toFixed(1) : 'chưa đủ 4 kỹ năng') + '</b>' + (T.cefr && T.cefr(r.overall) ? ' <span class="small">· CEFR ' + T.cefr(r.overall) + ' (gần đúng)</span>' : '') + '</p>' +
-        '<div class="row">' + T.ORDER.map(function (k) { return '<button class="btn ghost" style="min-height:36px;padding:0 12px" data-reset="' + k + '">Mở lại ' + T.SKVI[k] + '</button>'; }).join('') + '</div></section>';
-      h += '<section class="card"><h2>Nghe</h2>' + ansGrid('L', a.L, d.L) + '</section>';
-      h += '<section class="card"><h2>Đọc</h2>' + ansGrid('R', a.R, d.R) + '</section>';
+      var row = rowOf(code) || { st: {} }, nextW = rows.filter(function (x) { return x.code !== code && waits(x).length; })[0];
+      var reset = function (k) { return '<button class="btn ghost sm" data-reset="' + k + '">Mở lại phần ' + T.SKVI[k] + '</button>'; };
+      var state = function (k) {
+        var v = d[k], s = (row.st[k] || {}).s;
+        if (v && typeof v.band === 'number') return '<span>Band ' + T.bandText(v.band) + '</span>';
+        if ((k === 'W' || k === 'S') && v && (s === 'done' || k === 'W')) return '<span class="todo">Chờ chấm</span>';
+        return '<span>' + (s === 'started' ? 'Đang làm' : 'Chưa làm') + '</span>';
+      };
+      var open1 = function (k, extra) { return '<section class="card sect" data-sk="' + k + '"><div class="dtop"><h2>' + T.SKVI[k] + '</h2>' + (d[k] ? reset(k) : (row.st[k] || {}).s === 'started' ? reset(k) : '') + '</div>'; };
+      h += '<div class="dhead" style="margin-bottom:14px"><div class="dtop"><button class="btn ghost sm" data-back>‹ Danh sách</button><div class="row">' + (r.overall != null ? '<button class="btn ghost sm" data-link="' + code + '">Copy link</button>' : '') + (nextW ? '<button class="btn ghost sm" data-next="' + nextW.code + '">Bài chờ chấm tiếp theo ›</button>' : '') + '</div></div>' +
+        '<div><h2 class="dname">' + T.esc(r.name) + '</h2><p class="small">' + (r.cls ? T.esc(r.cls) + ' · ' : '') + r.code + ' · <b>Overall: ' + (typeof r.overall === 'number' ? r.overall.toFixed(1) : 'chưa đủ 4 kỹ năng') + '</b>' + (T.cefr && T.cefr(r.overall) ? ' · CEFR ' + T.cefr(r.overall) + ' (gần đúng)' : '') + '</p>' +
+        '<p class="small">Đề: Nghe ' + (a.L || []).join(', ') + ' · Đọc ' + (a.R || []).join(', ') + ' · Viết ' + (a.W || []).join(', ') + ' · Nói ' + (a.S || []).join(', ') + '</p></div>' +
+        '<div class="seg dtabs" role="tablist">' + T.ORDER.map(function (k) { return '<button type="button" role="tab" data-tab="' + k + '">' + T.SKVI[k] + state(k) + '</button>'; }).join('') + '</div></div>';
+      h += open1('L') + ansGrid('L', a.L, d.L) + '</section>';
+      h += open1('R') + ansGrid('R', a.R, d.R) + '</section>';
       // writing
-      h += '<section class="card" style="display:grid;gap:12px"><h2>Viết</h2>';
+      h += open1('W');
       if (!d.W) h += '<p class="small">Chưa nộp.</p>';
       else {
         var w1 = BANK.W[a.W[0]] || {};   // the chart or diagram the student described, for marking Task 1
-        h += '<div class="grid2"><div><p><b>Task 1</b> · ' + d.W.wc1 + ' từ</p><p class="small">' + T.esc(w1.prompt || '') + '</p><div lang="en" style="margin:8px 0 10px">' + T.chart(w1) + '</div><div class="essay-view">' + T.esc(d.W.t1) + '</div></div>' +
-          '<div><p><b>Task 2</b> · ' + d.W.wc2 + ' từ</p><p class="small">' + T.esc((BANK.W[a.W[1]] || {}).prompt || '') + '</p><div class="essay-view">' + T.esc(d.W.t2) + '</div></div></div>' +
-          critHelp() + critRows(1) + critRows(2) +
-          '<div class="wsum"><b>Điểm Viết</b><label class="small">Task 1 <select class="sel" id="wb1">' + bands + '</select></label><label class="small">Task 2 <select class="sel" id="wb2">' + bands + '</select></label><label class="small">Band Viết <select class="sel" id="wb">' + bands + '</select></label><span class="small" id="wsug"></span></div>' +
-          '<textarea class="essay" id="wc" style="min-height:110px" placeholder="Nhận xét cho học viên (học viên xem được)">' + T.esc(d.W.comment || '') + '</textarea><div class="row"><button class="btn blue" id="wsave">Lưu điểm Viết</button><span class="small" id="wmsg"></span></div>';
+        h += critHelp() +
+          '<div class="mark"><div><p><b>Task 1</b> · ' + d.W.wc1 + ' từ</p><p class="small">' + T.esc(w1.prompt || '') + '</p><div lang="en" style="margin:8px 0 10px">' + T.chart(w1) + '</div><div class="essay-view" lang="en">' + T.esc(d.W.t1) + '</div></div><div class="side">' + critRows(1) + '</div></div>' +
+          '<div class="mark"><div><p><b>Task 2</b> · ' + d.W.wc2 + ' từ</p><p class="small" style="margin-bottom:8px">' + T.esc((BANK.W[a.W[1]] || {}).prompt || '') + '</p><div class="essay-view" lang="en">' + T.esc(d.W.t2) + '</div></div><div class="side">' + critRows(2) + '</div></div>' +
+          '<div class="save"><div class="wsum"><b>Điểm Viết</b><label class="small">Task 1 <select class="sel" id="wb1">' + bands + '</select></label><label class="small">Task 2 <select class="sel" id="wb2">' + bands + '</select></label><label class="small">Band Viết <select class="sel" id="wb">' + bands + '</select></label><span class="small" id="wsug"></span></div>' +
+          '<textarea class="essay" id="wc" style="min-height:110px" placeholder="Nhận xét cho học viên (học viên xem được)">' + T.esc(d.W.comment || '') + '</textarea><div class="row"><button class="btn blue" id="wsave">Lưu điểm Viết</button><span class="small" id="wmsg" role="status"></span></div></div>';
       }
       h += '</section>';
       // speaking
-      h += '<section class="card" style="display:grid;gap:12px"><h2>Nói</h2>';
+      h += open1('S') + '<div class="mark"><div style="display:grid;gap:16px">';
       var f = (d.S && d.S.files) || {};
       var sid = (a.S || [])[0], sq = BANK.S[sid] || null;
       if (!Object.keys(f).length) h += '<p class="small">Chưa có file ghi âm.</p>';
@@ -264,18 +412,20 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
         var player = f[p] ? '<iframe class="au" src="https://drive.google.com/file/d/' + f[p].id + '/preview" loading="lazy" title="Speaking Part ' + p + '"></iframe>' : '';
         h += '<div>' + head + speakingPrompt(sq, p, sq && p !== 2 ? T.speakingPick(sq, sid, r.code, p) : null) + player + '</div>';
       });
+      h += '</div>';
       if (d.S) {
         var cr = d.S.crit || {};
-        h += '<div class="dlhead" style="margin-bottom:6px"><span class="small">Ngôn ngữ mô tả band <span class="dl-vi">(bản dịch tham khảo)</span></span>' + (T.dlToggle ? T.dlToggle() : '') + '</div><p class="small">Mô tả band theo bảng Speaking Band Descriptors của IELTS. Thí sinh phải khớp đủ các đặc điểm tích cực của band, và được chấm theo mức trung bình trên cả các phần của bài thi. Có thể chấm nửa band (ví dụ 6.5).</p><div class="wgrid">' + [['sfc', 'Fluency & Coherence'], ['slr', 'Lexical Resource'], ['sgra', 'Grammatical Range & Accuracy'], ['sp', 'Pronunciation']].map(function (c) { return '<div class="wcell"><label class="wtile set"><span class="wname">' + c[1] + '</span><select class="sel" id="' + c[0] + '">' + bands9 + '</select></label><div class="wdesc" id="d' + c[0] + '" lang="en"></div></div>'; }).join('') + '</div><div class="wsum"><label class="small">Band Nói <select class="sel" id="sb">' + bands + '</select></label><span class="small" id="ssug"></span></div>' +
-          '<textarea class="essay" id="sc" style="min-height:110px" placeholder="Nhận xét cho học viên (học viên xem được)">' + T.esc(d.S.comment || '') + '</textarea><div class="row"><button class="btn blue" id="ssave">Lưu điểm Nói</button><span class="small" id="smsg"></span></div>';
-      }
+        h += '<div class="side"><div class="wcard"><div class="dlhead" style="margin-bottom:6px"><span class="small">Ngôn ngữ mô tả band <span class="dl-vi">(bản dịch tham khảo)</span></span>' + (T.dlToggle ? T.dlToggle() : '') + '</div><p class="small">Mô tả band theo bảng Speaking Band Descriptors của IELTS. Thí sinh phải khớp đủ các đặc điểm tích cực của band, và được chấm theo mức trung bình trên cả các phần của bài thi. Có thể chấm nửa band (ví dụ 6.5).</p><div class="wgrid">' + [['sfc', 'Fluency & Coherence'], ['slr', 'Lexical Resource'], ['sgra', 'Grammatical Range & Accuracy'], ['sp', 'Pronunciation']].map(function (c) { return '<div class="wcell"><label class="wtile set"><span class="wname">' + c[1] + '</span><select class="sel" id="' + c[0] + '">' + bands9 + '</select></label><div class="wdesc" id="d' + c[0] + '" lang="en"></div></div>'; }).join('') + '</div></div></div></div><div class="save"><div class="wsum"><b>Điểm Nói</b><label class="small">Band Nói <select class="sel" id="sb">' + bands + '</select></label><span class="small" id="ssug"></span></div>' +
+          '<textarea class="essay" id="sc" style="min-height:110px" placeholder="Nhận xét cho học viên (học viên xem được)">' + T.esc(d.S.comment || '') + '</textarea><div class="row"><button class="btn blue" id="ssave">Lưu điểm Nói</button><span class="small" id="smsg" role="status"></span></div></div>';
+      } else h += '</div>';
       h += '</section>';
       $('#detail').innerHTML = h;
+      setTab(dtab || waits(row)[0] || 'L');
 
       T.$$('[data-reset]').forEach(function (b) {
         b.onclick = function () {
           var k = b.getAttribute('data-reset');
-          T.confirm('Mở lại phần ' + T.SKVI[k] + '?', 'Học viên sẽ làm lại phần này từ đầu bằng cùng mã. Kết quả cũ của phần này sẽ bị xóa.', 'Mở lại').then(function (y) { if (y) tapi('tReset', { code: code, skill: k, clear: true }).then(function () { delete details[code]; var rr = rowOf(code); if (rr) { rr.st[k] = { s: 'open' }; rr[k] = null; rr.overall = null; } flash = 'Đã mở lại ' + T.SKVI[k]; draw(); open(code); }); });
+          T.confirm('Mở lại phần ' + T.SKVI[k] + '?', 'Học viên sẽ làm lại phần này từ đầu bằng cùng mã. Kết quả cũ của phần này sẽ bị xóa.', 'Mở lại').then(function (y) { if (y) tapi('tReset', { code: code, skill: k, clear: true }).then(function () { delete details[code]; delete dirty[k]; var rr = rowOf(code); if (rr) { rr.st[k] = { s: 'open' }; rr[k] = null; rr.overall = null; } flash = 'Đã mở lại ' + T.SKVI[k]; draw(); open(code); }); });
         };
       });
       if (d.W) {
@@ -299,7 +449,7 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
           applyCrit(t, d.W['b' + t] == null);   // no saved Task band yet: take it from the criteria
         });
         T.$$('.critsel').forEach(function (el) { el.onchange = function () { applyCrit(+el.getAttribute('data-t'), true); try { localStorage.setItem(ck, JSON.stringify(readCrit())); } catch (e) {} }; });
-        $('#wsave').onclick = function () { $('#wmsg').textContent = 'Đang lưu...'; tapi('tGrade', { code: code, skill: 'W', b1: +$('#wb1').value, b2: +$('#wb2').value, band: +$('#wb').value, comment: $('#wc').value, crit: readCrit() }).then(function (x) { $('#wmsg').textContent = x.ok ? 'Đã lưu' : T.err(x); if (x.ok) { var dd = details[code]; if (dd) { Object.assign(dd.data.W, { b1: +$('#wb1').value, b2: +$('#wb2').value, band: +$('#wb').value, comment: $('#wc').value, crit: readCrit() }); dd.overall = x.overall; } saved(code, 'W', +$('#wb').value, x); } }); };
+        $('#wsave').onclick = function () { $('#wmsg').textContent = 'Đang lưu...'; tapi('tGrade', { code: code, skill: 'W', b1: +$('#wb1').value, b2: +$('#wb2').value, band: +$('#wb').value, comment: $('#wc').value, crit: readCrit() }).then(function (x) { $('#wmsg').textContent = x.ok ? 'Đã lưu' : T.err(x); if (x.ok) { dirty.W = false; var dd = details[code]; if (dd) { Object.assign(dd.data.W, { b1: +$('#wb1').value, b2: +$('#wb2').value, band: +$('#wb').value, comment: $('#wc').value, crit: readCrit() }); dd.overall = x.overall; } saved(code, 'W', +$('#wb').value, x); } }); };
       }
       if (d.S) {
         var cr2 = d.S.crit || {};
@@ -308,7 +458,7 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
         var ss = function () { showS(); var v = half((+$('#sfc').value + +$('#slr').value + +$('#sgra').value + +$('#sp').value) / 4); $('#ssug').textContent = 'Gợi ý: ' + v.toFixed(1); return v; };
         $('#sb').value = d.S.band != null ? d.S.band : ss(); ss();
         ['#sfc', '#slr', '#sgra', '#sp'].forEach(function (id) { $(id).onchange = function () { $('#sb').value = ss(); }; });
-        $('#ssave').onclick = function () { $('#smsg').textContent = 'Đang lưu...'; tapi('tGrade', { code: code, skill: 'S', crit: { fc: +$('#sfc').value, lr: +$('#slr').value, gra: +$('#sgra').value, p: +$('#sp').value }, band: +$('#sb').value, comment: $('#sc').value }).then(function (x) { $('#smsg').textContent = x.ok ? 'Đã lưu' : T.err(x); if (x.ok) { var dd = details[code]; if (dd) { Object.assign(dd.data.S, { crit: { fc: +$('#sfc').value, lr: +$('#slr').value, gra: +$('#sgra').value, p: +$('#sp').value }, band: +$('#sb').value, comment: $('#sc').value }); dd.overall = x.overall; } saved(code, 'S', +$('#sb').value, x); } }); };
+        $('#ssave').onclick = function () { $('#smsg').textContent = 'Đang lưu...'; tapi('tGrade', { code: code, skill: 'S', crit: { fc: +$('#sfc').value, lr: +$('#slr').value, gra: +$('#sgra').value, p: +$('#sp').value }, band: +$('#sb').value, comment: $('#sc').value }).then(function (x) { $('#smsg').textContent = x.ok ? 'Đã lưu' : T.err(x); if (x.ok) { dirty.S = false; var dd = details[code]; if (dd) { Object.assign(dd.data.S, { crit: { fc: +$('#sfc').value, lr: +$('#slr').value, gra: +$('#sgra').value, p: +$('#sp').value }, band: +$('#sb').value, comment: $('#sc').value }); dd.overall = x.overall; } saved(code, 'S', +$('#sb').value, x); } }); };
       }
   }
 
@@ -328,7 +478,7 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
   };
   $('#ctbl').onclick = function (e) {
     var code = e.target.getAttribute('data-del'); if (!code) return;
-    T.confirm('Xóa mã ' + code + '?', 'Toàn bộ bài làm của học viên này trong bảng tính sẽ bị xóa. File ghi âm trên Drive vẫn còn.', 'Xóa').then(function (y) { if (y) tapi('tDelete', { code: code }).then(function (r) { if (!r.ok) return; rows = rows.filter(function (x) { return x.code !== code; }); ss('ts-ielts-tlist', rows); if (pick === code) { pick = null; $('#detail').innerHTML = ''; } draw(); }); });
+    T.confirm('Xóa mã ' + code + '?', 'Toàn bộ bài làm của học viên này trong bảng tính sẽ bị xóa. File ghi âm trên Drive vẫn còn.', 'Xóa').then(function (y) { if (y) tapi('tDelete', { code: code }).then(function (r) { if (!r.ok) return; rows = rows.filter(function (x) { return x.code !== code; }); ss('ts-ielts-tlist', rows); if (pick === code) { clearDirty(); back(); } draw(); }); });
   };
   function listText(sep) { return rows.map(function (x) { return [x.name, x.cls, x.code].join(sep); }).join('\n'); }
   $('#csv').onclick = function () {

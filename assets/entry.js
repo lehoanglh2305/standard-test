@@ -62,6 +62,7 @@
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function show(id) {
+    document.documentElement.classList.toggle('testing', id === 'work'); if (id !== 'work') { $('vsw').classList.add('hidden'); window.scrollTo(0, 0); }
     ['sc-login', 'sc-rules', 'sc-resume', 'sc-result'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); });
     var exam = id === 'work';
     ['work', 'xnav', 'xbar'].forEach(function (x) { $(x).classList.toggle('hidden', !exam); });
@@ -172,6 +173,7 @@
     $('helpBtn').onclick = function () { $('help').classList.remove('hidden'); };
     $('helpClose').onclick = function () { $('help').classList.add('hidden'); };
     $('timerToggle').onclick = function () { S.hideTimer = !S.hideTimer; save(); onTick(); };
+    $('timer').onclick = $('timerToggle').onclick;
     $('nextPart').onclick = nextPart;
     show('work');
     goSection(S.section);
@@ -187,7 +189,21 @@
     $('paneL').scrollTop = 0; $('paneR').scrollTop = 0;
     if (sec === 'A') renderA(); else if (sec === 'L') renderL(); else renderR();
     buildNav();
+    pos = {}; $('vswL').textContent = sec === 'L' ? 'Audio' : 'Bài đọc'; setView('l', true);
   }
+  /* phones show one side at a time: audio or passage, and the questions. Each side keeps its place. */
+  var view = 'l', pos = {};
+  function phone() { return window.matchMedia('(max-width:760px)').matches; }
+  function setView(v, fresh) {
+    if (!fresh && phone()) pos[view] = window.scrollY;
+    var same = view === v && !fresh; view = v;
+    var w = $('work'), sp = S.section !== 'A';
+    w.classList.toggle('sw', sp); w.classList.toggle('vr', v === 'r'); $('vsw').classList.toggle('hidden', !sp);
+    Array.prototype.forEach.call($('vsw').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); });
+    if (v === 'l') $('vswL').classList.remove('new');
+    if (phone() && !same) window.scrollTo(0, pos[v] || 0);
+  }
+  $('vsw').onclick = function (e) { var b = e.target.closest('button'); if (b) setView(b.getAttribute('data-v')); };
   function nextPart() {
     var sec = S.section, miss = PART[sec].total - countDone(sec), fl = flaggedCount(sec);
     var extra = (miss ? 'Bạn còn ' + miss + ' câu chưa làm. ' : '') + (fl ? 'Có ' + fl + ' câu đang gắn cờ. ' : '');
@@ -251,6 +267,7 @@
   }
   function focusItem(k) {
     var el = $('item-' + k); if (!el) return;
+    if (view !== 'r') setView('r');
     el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setCur(k);
     var inp = el.querySelector('input[type=text],select'); if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 350);
   }
@@ -268,7 +285,7 @@
       h += '<button type="button" class="optA' + (sel ? ' sel' : '') + '" data-oi="' + oi + '" lang="en"><span class="L">' + 'ABCD'[pos] + '</span><span>' + esc(q.o[oi]) + '</span></button>';
     });
     h += '<div class="qctl"><button class="btn ghost" id="prevQ"' + (i === 0 ? ' disabled' : '') + '>Câu trước</button>' +
-      '<button class="flagbtn' + (S.flags[key] ? ' on' : '') + '" id="flagQ">' + FLAG + (S.flags[key] ? 'Bỏ cờ' : 'Gắn cờ xem lại') + '</button>' +
+      '<button class="flagbtn' + (S.flags[key] ? ' on' : '') + '" id="flagQ">' + FLAG + (S.flags[key] ? 'Bỏ cờ' : 'Gắn cờ') + '</button>' +
       '<button class="btn blue" id="nextQ">' + (i < 39 ? 'Câu sau' : 'Sang Listening') + '</button></div></div>';
     $('paneR').innerHTML = h;
     Array.prototype.forEach.call($('paneR').querySelectorAll('.optA'), function (b) {
@@ -327,15 +344,15 @@
         '<button class="btn" type="button" data-play="' + si + '"' + (st.done ? ' disabled' : '') + '>' + (st.done ? 'Đã nghe xong' : (st.t ? 'Tiếp tục nghe' : 'Bắt đầu nghe')) + '</button>' +
         '<div class="prog"><i id="pg-' + sec.id + '" style="width:' + (st.done ? 100 : 0) + '%"></i></div><small id="tm-' + sec.id + '">' + (st.done ? 'Hoàn thành' : 'Chỉ phát 1 lần') + '</small>' +
         '<input type="range" min="0" max="1" step="0.05" value="' + (S.vol != null ? S.vol : 1) + '" aria-label="Âm lượng" data-vol="1"></div>';
-      right += '<div class="secHead">' + esc(sec.title) + '</div>';
+      right += '<div class="secHead" id="R-' + sec.id + '">' + esc(sec.title) + '</div>';
       if (sec.items) {
-        left += '<p class="ins" lang="en">' + esc(sec.instructions) + '</p>';
+        left += '<p class="ins" lang="en">' + esc(sec.instructions) + '</p>'; right += '<p class="ins ph" lang="en">' + esc(sec.instructions) + '</p>';
         if (sec.formTitle) right += '<div class="formtitle" lang="en">' + esc(sec.formTitle) + '</div>';
         sec.items.forEach(function (it) { right += itemHTML('L', it); });
       }
       (sec.groups || []).forEach(function (g) {
-        left += '<p class="ins" lang="en">' + esc(g.instructions) + '</p>';
-        if (g.box) left += '<div class="box" lang="en">' + g.box.map(function (b) { return '<div>' + esc(b) + '</div>'; }).join('') + '</div>';
+        left += '<p class="ins" lang="en">' + esc(g.instructions) + '</p>'; right += '<p class="ins ph" lang="en">' + esc(g.instructions) + '</p>';
+        if (g.box) { var bx = g.box.map(function (b) { return '<div>' + esc(b) + '</div>'; }).join('') + '</div>'; left += '<div class="box" lang="en">' + bx; right += '<div class="box ph" lang="en">' + bx; }
         g.items.forEach(function (it) { right += itemHTML('L', it, g.letters); });
       });
       left += '</div>';
@@ -362,12 +379,12 @@
       st.done = true; st.t = 0; save(); btn.textContent = 'Đã nghe xong';
       var tm = $('tm-' + sec.id); if (tm) tm.textContent = 'Hoàn thành';
       var next = LS()[si + 1];
-      if (next) { $('pl-' + next.id).classList.remove('locked'); toast('Section tiếp theo đã mở. Nhấn Bắt đầu nghe khi sẵn sàng.'); $('L-' + next.id).scrollIntoView({ behavior: 'smooth' }); }
+      if (next) { $('pl-' + next.id).classList.remove('locked'); if (view === 'r') $('vswL').classList.add('new'); toast(phone() && view === 'r' ? 'Section tiếp theo đã mở. Vào mục Audio ở trên rồi nhấn Bắt đầu nghe.' : 'Section tiếp theo đã mở. Nhấn Bắt đầu nghe khi sẵn sàng.'); $('L-' + next.id).scrollIntoView({ behavior: 'smooth' }); }
       else toast('Đã hết phần Listening. Kiểm tra lại đáp án rồi chuyển sang Reading.');
     };
     aud.onerror = function () { btn.disabled = false; btn.textContent = 'Thử phát lại'; toast('Không tải được audio. Kiểm tra mạng rồi thử lại.'); };
     aud.onpause = function () { if (active() && !aud.ended && S.section === 'L' && !document.hidden) aud.play().catch(function () {}); };
-    aud.play().catch(function () { btn.disabled = false; btn.textContent = 'Bắt đầu nghe'; });
+    aud.play().then(function () { if (phone() && view === 'l' && S.section === 'L') { setView('r'); var hd = $('R-' + sec.id); if (hd) hd.scrollIntoView({ block: 'start' }); } }, function () { btn.disabled = false; btn.textContent = 'Bắt đầu nghe'; });
   }
   function stopAudio() { aud.onpause = null; try { aud.pause(); } catch (e) {} }
 
@@ -434,23 +451,20 @@
   }
   function showResult(r, name) {
     show('sc-result');
-    if (!r) { $('resultCard').innerHTML = '<h2>Đã nộp bài</h2><p>Kết quả đang được cập nhật. Vui lòng nhập lại mã sau ít phút.</p>'; return; }
+    if (!r) { $('resultCard').innerHTML = '<section class="card"><h2>Đã nộp bài</h2><p>Kết quả đang được cập nhật. Vui lòng nhập lại mã sau ít phút.</p></section>'; return; }
     var lv = r.levels || {};
     var rows = ['A1', 'A2', 'B1', 'B2', 'C1'].map(function (l) { var x = lv[l] || { g: 0, v: 0 }; return '<tr><td>' + l + '</td><td class="c">' + x.g + '/4</td><td class="c">' + x.v + '/4</td></tr>'; }).join('');
+    var bar = function (n, v, m) { return '<div class="rb"><p><b>' + n + '</b><span>' + v + '/' + m + '</span></p><div class="bar9" aria-hidden="true"><i style="width:' + Math.round((+v || 0) / m * 100) + '%"></i></div></div>'; };
     $('resultCard').innerHTML =
-      '<span class="stamp">Kết quả kiểm tra đầu vào</span><h2 style="margin-top:10px">' + esc(name || '') + '</h2>' +
+      '<section class="hero"><div><p>' + esc(name || '') + '</p><p class="rlab">Trình độ ngữ pháp và từ vựng (CEFR)</p><p class="rbig">' + esc(r.cefr) + '</p>' +
+      '<p>Tổng điểm <b>' + r.percent + '%</b>, gồm 50% phần A và 50% phần B.</p></div></section>' +
+      '<section class="card"><p class="small">Khóa học gợi ý</p><h2>' + esc(r.course) + '</h2>' + (r.advice ? '<p style="margin-top:8px">' + esc(r.advice) + '</p>' : '') + '<p class="small" style="margin-top:8px">Giáo viên sẽ liên hệ bạn qua Zalo để tư vấn lộ trình cụ thể.</p></section>' +
+      '<section class="card"><h2>Điểm từng phần</h2><div class="rbs">' + bar('Ngữ pháp', r.grammar, 20) + bar('Từ vựng', r.vocab, 20) + bar('Listening', r.listening, 20) + bar('Reading', r.reading, 13) + '</div>' +
+      '<p class="small">Phần A: ' + r.partA + '/40 · Phần B: ' + r.partB + '/33</p>' +
+      '<h3>Ngữ pháp và từ vựng theo cấp độ</h3><table><thead><tr><th>Cấp độ</th><th class="c">Ngữ pháp</th><th class="c">Từ vựng</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="small">' + (r.submittedAt ? 'Nộp lúc ' + new Date(r.submittedAt).toLocaleString('vi-VN') : '') + (r.endReason ? ' · ' + esc(r.endReason) : '') + '</p>' +
-      '<div class="res-top"><div class="big"><b>' + esc(r.cefr) + '</b><span>Trình độ ngữ pháp và từ vựng (CEFR)</span></div>' +
-      '<div class="big"><b>' + r.partB + '/33</b><span>Listening và Reading</span></div>' +
-      '<div class="big"><b>' + r.percent + '%</b><span>Tổng điểm (50% phần A, 50% phần B)</span></div></div>' +
-      '<h3>Phần A · Ngữ pháp và Từ vựng: ' + r.partA + '/40</h3>' +
-      '<table><thead><tr><th>Cấp độ</th><th class="c">Ngữ pháp</th><th class="c">Từ vựng</th></tr></thead><tbody>' + rows +
-      '<tr><th>Tổng</th><th class="c">' + r.grammar + '/20</th><th class="c">' + r.vocab + '/20</th></tr></tbody></table>' +
-      '<h3>Phần B · Listening và Reading: ' + r.partB + '/33</h3>' +
-      '<table><thead><tr><th>Kỹ năng</th><th class="c">Số câu đúng</th></tr></thead><tbody><tr><td>Listening</td><td class="c">' + r.listening + '/20</td></tr><tr><td>Reading</td><td class="c">' + r.reading + '/13</td></tr></tbody></table>' +
-      '<div class="rec"><b>Khóa học gợi ý: ' + esc(r.course) + '</b><br>' + esc(r.advice || '') + '</div>' +
-      '<p class="small">Giáo viên sẽ liên hệ bạn qua Zalo để tư vấn lộ trình cụ thể. Đáp án không được hiển thị để giữ đề cho các bạn khác.</p>' +
-      '<div class="row" style="margin-top:14px"><a class="btn ghost" href="index.html">Về trang chính</a><button class="btn ghost" id="outR">Đổi mã khác</button></div>';
+      '<p class="small">Đáp án không được hiển thị để giữ đề cho các bạn khác.</p></section>' +
+      '<div class="row"><a class="btn ghost" href="index.html">Về trang chính</a><button class="btn ghost" id="outR">Đổi mã khác</button></div>';
     $('outR').onclick = function () { ls('ts-entry-session', null); location.href = 'entry.html'; };
   }
 
