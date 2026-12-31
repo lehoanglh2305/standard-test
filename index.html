@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f4e6cf">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=20261231a">
+<link rel="stylesheet" href="assets/app.css?v=20261231b">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <script src="config.js"></script>
@@ -17,27 +17,20 @@
 <main class="wrap" style="padding-top:16px">
   <a href="index.html" aria-label="The Standard"><img class="wm" src="assets/logo-black.png" alt="The Standard." width="760" height="96" style="height:30px"></a>
 
-  <section class="lid" id="lid">
-    <span class="stamp">The Standard · Bài thi online</span>
-    <h1>Chọn bài thi</h1>
-    <p>Thi thử IELTS trọn bộ 4 kỹ năng, hoặc làm bài kiểm tra đầu vào 60 phút nếu bạn chỉ cần biết trình độ hiện tại để chọn khóa học.</p>
-  </section>
-
-  <div class="tiles" id="choose">
-    <a class="tile S" href="#login" id="pickIelts"><span class="stamp">IELTS Academic</span><h3>Thi thử IELTS</h3><span>Nghe, Đọc, Viết, Nói theo đúng định dạng IELTS. Khoảng 2 giờ 45 phút.</span><span class="st">Nhập mã ở bên dưới</span></a>
-    <a class="tile" href="entry.html" style="background:var(--cobalt);color:var(--cream)"><span class="stamp">Kiểm tra đầu vào</span><h3>Kiểm tra trình độ</h3><span>Ngữ pháp, từ vựng, Listening và Reading. 60 phút, có kết quả và khóa học gợi ý ngay.</span><span class="st">Vào trang kiểm tra đầu vào</span></a>
-  </div>
-
-  <section class="card" id="login">
-    <h2 style="margin-bottom:12px">Thi thử IELTS</h2>
+  <section class="hero" id="login">
+    <div>
+      <h1>Thi thử IELTS</h1>
+      <p>Nghe, Đọc, Viết, Nói theo định dạng IELTS Academic. Khoảng 2 giờ 45 phút.</p>
+    </div>
     <div class="field">
       <label for="code">Mã vào thi</label>
-      <input class="input codein" id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234">
+      <div class="coderow"><input class="input codein" id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234"><button class="btn blue" id="go">Vào thi</button></div>
     </div>
-    <div class="row" style="margin-top:14px"><button class="btn" id="go">Vào thi</button><a class="btn ghost" href="result.html">Xem kết quả</a></div>
-    <p class="msg err" id="err" hidden style="margin-top:12px"></p>
-    <p class="note" style="margin-top:12px">Mỗi học viên có một mã riêng do giáo viên gửi. Mỗi kỹ năng chỉ làm được một lần.</p>
+    <p class="msg err" id="err" hidden></p>
+    <p class="hint">Mỗi học viên có một mã riêng do giáo viên gửi. Mỗi kỹ năng chỉ làm được một lần. <a href="result.html">Xem kết quả đã có</a></p>
   </section>
+
+  <a class="alt" id="choose" href="entry.html"><span><b>Kiểm tra trình độ đầu vào</b><span>Ngữ pháp, từ vựng, Listening và Reading. 60 phút, có kết quả và khóa học gợi ý ngay.</span></span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 
   <section id="home" hidden style="display:grid;gap:18px">
     <section class="hello">
@@ -46,7 +39,7 @@
       <div class="row"><button class="btn blue" id="full"></button><a class="btn" id="seeRes" href="result.html" hidden>Xem kết quả</a><span class="meta" id="hnote"></span></div>
     </section>
     <p class="small" id="pickOne">Hoặc chọn riêng từng kỹ năng:</p>
-    <div class="tiles" id="tiles"></div>
+    <div class="sks" id="tiles"></div>
     <section class="card">
       <h2>Trước khi làm bài</h2>
       <ul class="clean" style="margin-top:10px">
@@ -61,7 +54,7 @@
   </section>
 </main>
 <footer class="foot"><div class="in"><span>The Standard · Lê Hoàng</span><span>Đề thi do The Standard biên soạn theo định dạng IELTS Academic</span></div></footer>
-<script src="assets/app.js?v=20261231a"></script>
+<script src="assets/app.js?v=20261231b"></script>
 <script>
 (function () {
   var T = TS, $ = T.$;
@@ -69,14 +62,14 @@
   var LEN = { L: 'Khoảng 20 phút', R: '60 phút', W: '60 phút', S: 'Khoảng 10 phút' };
   function show(info) {
     T.session({ code: info.code, name: info.name, cls: info.cls }); T.info(info);
-    $('#login').hidden = true; $('#choose').hidden = true; $('#lid').hidden = true; $('#home').hidden = false;
+    $('#login').hidden = true; $('#choose').hidden = true; $('#home').hidden = false;
     $('#hname').textContent = info.name; $('#hcls').textContent = info.cls ? 'Lớp ' + info.cls + ' · Mã ' + info.code : 'Mã ' + info.code;
     var h = '';
     T.ORDER.forEach(function (sk) {
       var st = info.st[sk] || 'open', res = info.res || {}, extra = '';
       if (st === 'done' && (sk === 'L' || sk === 'R') && res[sk]) extra = 'Band ' + T.bandText(res[sk].band) + ' (ước tính)';
       if (st === 'done' && (sk === 'W' || sk === 'S')) extra = res[sk] && typeof res[sk].band === 'number' ? 'Band ' + T.bandText(res[sk].band) : 'Chờ giáo viên chấm';
-      h += '<a class="tile ' + sk + (st === 'done' ? ' done' : '') + '" href="' + T.PAGE[sk] + '"' + (st === 'done' ? ' aria-disabled="true"' : '') + '><span class="stamp">' + T.SK[sk] + '</span><h3>' + T.SKVI[sk] + '</h3><span class="st">' + STL[st] + '</span><span>' + (st === 'done' ? extra : LEN[sk]) + '</span></a>';
+      h += '<a class="sk ' + st + '" href="' + T.PAGE[sk] + '"' + (st === 'done' ? ' aria-disabled="true"' : '') + '>' + T.skIcon(sk) + '<span class="nm"><b>' + T.SKVI[sk] + '</b><span lang="en">' + T.SK[sk] + '</span></span><span class="st"><b>' + STL[st] + '</b>' + (st === 'done' ? extra : LEN[sk]) + '</span></a>';
     });
     $('#tiles').innerHTML = h;
     var next = T.ORDER.filter(function (sk) { return (info.st[sk] || 'open') !== 'done'; })[0];
@@ -96,7 +89,7 @@
       $('#go').disabled = false; $('#go').textContent = 'Vào thi';
       if (!r.ok) {
         if (quiet && r.error !== 'no_code') return;          // keep the stored view when the network blips
-        if (quiet) { $('#home').hidden = true; $('#login').hidden = false; $('#choose').hidden = false; $('#lid').hidden = false; }
+        if (quiet) { $('#home').hidden = true; $('#login').hidden = false; $('#choose').hidden = false; }
         $('#err').textContent = T.err(r); $('#err').hidden = false; if (r.error === 'no_code') { T.session(null); T.info(null); } return;
       }
       show(r);

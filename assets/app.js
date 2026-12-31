@@ -6,6 +6,13 @@
   A.SKVI = { L: 'Nghe', R: 'Đọc', W: 'Viết', S: 'Nói' };
   A.PAGE = { L: 'listening.html', R: 'reading.html', W: 'writing.html', S: 'speaking.html' };
   A.ORDER = ['L', 'R', 'W', 'S'];
+  A.skIcon = function (sk) {
+    var d = { L: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+      R: '<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .500 9 2 2-1.500 5-2 9-2V4c-4 0-7 .500-9 2z"/><path d="M12 6v14"/>',
+      W: '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/>',
+      S: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>' };
+    return '<span class="ico ' + sk + '" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d[sk] + '</svg></span>';
+  };
 
   A.ERR = {
     network: 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.',

@@ -75,7 +75,7 @@
       var tr = e.target.closest('tr[data-code]'); if (!tr) return;
       pick = tr.getAttribute('data-code');
       T.$$('#etbl tr').forEach(function (x) { x.classList.toggle('pick', x === tr); });
-      detail(pick);
+      detail(pick); $('#edetail').scrollIntoView({ block: 'start' });
     };
     $('#edetail').onclick = function (e) {
       var b = e.target.closest('button'); if (!b) return;
