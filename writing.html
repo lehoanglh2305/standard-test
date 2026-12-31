@@ -6,7 +6,7 @@
 <title>Writing · IELTS Mock Test</title>
 <meta name="theme-color" content="#f4e6cf">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=20261101b">
+<link rel="stylesheet" href="assets/app.css?v=20261231a">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <script src="config.js"></script>
@@ -29,29 +29,30 @@
   </section>
 
   <div id="exam" hidden style="display:grid;gap:14px">
-    <div class="row" style="justify-content:space-between">
+    <div class="strip">
       <div class="wtabs" role="tablist"><button class="ptab" data-t="1" role="tab">Task 1</button><button class="ptab" data-t="2" role="tab">Task 2</button></div>
+      <div class="mobswitch"><button class="ptab" id="vp" aria-selected="true">Đề bài</button><button class="ptab" id="vq" aria-selected="false">Bài viết</button></div>
       <button class="btn ghost" id="submitBtn">Nộp bài</button>
     </div>
     <div class="split" id="task1">
       <div class="pane" id="p1" lang="en"></div>
-      <div class="pane" style="display:grid;gap:8px"><label class="small" for="t1">Bài viết Task 1</label><textarea lang="en" class="essay" id="t1" spellcheck="false" autocapitalize="sentences"></textarea><span class="wc num" id="wc1">0 từ</span></div>
+      <div class="pane write"><label class="small" for="t1">Bài viết Task 1</label><textarea lang="en" class="essay" id="t1" spellcheck="false" autocapitalize="sentences"></textarea><span class="wc num" id="wc1">0 từ</span></div>
     </div>
     <div class="split" id="task2" hidden>
       <div class="pane" id="p2" lang="en"></div>
-      <div class="pane" style="display:grid;gap:8px"><label class="small" for="t2">Bài viết Task 2</label><textarea lang="en" class="essay" id="t2" spellcheck="false" autocapitalize="sentences"></textarea><span class="wc num" id="wc2">0 từ</span></div>
+      <div class="pane write"><label class="small" for="t2">Bài viết Task 2</label><textarea lang="en" class="essay" id="t2" spellcheck="false" autocapitalize="sentences"></textarea><span class="wc num" id="wc2">0 từ</span></div>
     </div>
     <p class="msg err" id="serr" hidden></p>
   </div>
   <div id="done"></div>
 </main>
 <script src="assets/content.js?v=20261102a"></script>
-<script src="assets/app.js?v=20261101b"></script>
+<script src="assets/app.js?v=20261231a"></script>
 <script>
 (function () {
   var T = TS, $ = T.$, sk = 'W';
   var s = T.session(); if (!s || !s.code) { location.href = 'index.html'; return; }
-  T.bar('Writing · Viết', '<p>Chuyển giữa hai bài bằng nút Task 1 và Task 2. Số từ được đếm tự động bên dưới ô viết.</p>');
+  T.bar('Writing · Viết', '<p>Chuyển giữa hai bài bằng nút Task 1 và Task 2. Trên điện thoại, bấm Đề bài hoặc Bài viết để đổi màn hình. Trên máy tính, kéo thanh ở giữa để đổi độ rộng hai cột. Số từ được đếm tự động bên dưới ô viết.</p>');
   var key = T.draftKey(s.code, sk), draft = T.ls(key) || { t1: '', t2: '', tab: 1, meta: {} };
   var timer, submitting = false;
   function save() { T.ls(key, draft); }
@@ -62,7 +63,19 @@
     var a = wc(draft.t1), b = wc(draft.t2);
     $('#wc1').textContent = a + ' từ' + (a < 150 ? ' · cần ít nhất 150' : ' · đủ số từ');
     $('#wc2').textContent = b + ' từ' + (b < 250 ? ' · cần ít nhất 250' : ' · đủ số từ');
+    $('#wc1').classList.toggle('ok', a >= 150); $('#wc2').classList.toggle('ok', b >= 250);
   }
+  /* phone: one of the two panes at a time */
+  var narrow = window.matchMedia('(max-width: 899px)');
+  function view(w) {
+    T.$$('.split').forEach(function (sp) { var ps = T.$$('.pane', sp); ps[0].hidden = narrow.matches && w !== 'p'; ps[1].hidden = narrow.matches && w !== 'q'; });
+    $('#vp').setAttribute('aria-selected', w === 'p'); $('#vq').setAttribute('aria-selected', w === 'q');
+    if (narrow.matches) window.scrollTo(0, 0);
+  }
+  $('#vp').onclick = function () { view('p'); };
+  $('#vq').onclick = function () { view('q'); };
+  narrow.addEventListener && narrow.addEventListener('change', function () { view('p'); });
+  T.$$('.split').forEach(function (sp) { T.splitter(sp); });
   function prompt(w, n) {
     return '<span class="stamp">Writing Task ' + n + '</span><p class="small" style="margin:10px 0 6px">' + (n === 1 ? 'You should spend about 20 minutes on this task.' : 'You should spend about 40 minutes on this task.') + '</p>' +
       '<p style="font-weight:600;margin-bottom:8px">' + T.esc(w.prompt) + '</p><p style="margin-bottom:10px">' + T.esc(w.instr) + (n === 2 ? ' Give reasons for your answer and include any relevant examples from your own knowledge or experience.' : '') + '</p>' +
@@ -73,7 +86,7 @@
     T.$$('.wtabs .ptab').forEach(function (b) { b.setAttribute('aria-selected', +b.getAttribute('data-t') === n); });
     $('#task1').hidden = n !== 1; $('#task2').hidden = n !== 2;
   }
-  T.$('.wtabs').onclick = function (e) { var t = e.target.getAttribute('data-t'); if (t) tab(+t); };
+  T.$('.wtabs').onclick = function (e) { var t = e.target.getAttribute('data-t'); if (t) { tab(+t); view('p'); } };
   $('#t1').addEventListener('input', function () { draft.t1 = this.value; count(); });
   $('#t2').addEventListener('input', function () { draft.t2 = this.value; count(); });
   ['copy', 'cut', 'paste'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target.tagName === 'TEXTAREA') { e.preventDefault(); draft.meta.paste = (draft.meta.paste || 0) + (ev === 'paste' ? 1 : 0); } }); });
@@ -86,7 +99,7 @@
       T.api('submitW', { code: s.code, t1: draft.t1, t2: draft.t2, dev: T.dev(), meta: draft.meta }).then(function (r) {
         if (!r.ok) { $('#serr').textContent = T.err(r) + ' Bài viết vẫn được lưu trên máy.'; $('#serr').hidden = false; $('#submitBtn').disabled = false; $('#submitBtn').textContent = 'Gửi lại'; submitting = false; return; }
         T.ls(key, null); T.ls(key + '-t0', null); T.markInfo(sk, 'done', { submitted: true });
-        $('#exam').hidden = true; $('#timer').textContent = 'Xong';
+        T.exam(false); $('#exam').hidden = true; $('#timer').textContent = 'Xong';
         $('#done').innerHTML = '<div style="display:grid;gap:16px"><section class="result"><span class="stamp">Đã nộp phần Viết</span><p class="big">Chờ chấm</p><p>Task 1: ' + (r.wc1 || 0) + ' từ · Task 2: ' + (r.wc2 || 0) + ' từ. Giáo viên sẽ chấm theo 4 tiêu chí của IELTS. Bạn xem kết quả ở mục Xem kết quả trên trang chính.</p></section>' + T.nextStep(sk) + '</div>';
         window.scrollTo(0, 0);
       });
@@ -106,13 +119,13 @@
         draft.started = true; save();
         $('#p1').innerHTML = prompt(BANK.W[r.ids[0]], 1); $('#p2').innerHTML = prompt(BANK.W[r.ids[1]], 2);
         $('#t1').value = draft.t1 || ''; $('#t2').value = draft.t2 || ''; count();
-        $('#intro').hidden = true; $('#exam').hidden = false; tab(draft.tab || 1); guard.start();
+        $('#intro').hidden = true; $('#exam').hidden = false; T.exam(true); tab(draft.tab || 1); view('p'); guard.start();
         timer = T.Timer($('#timer'), r.t0 + 60 * 60 * 1000, function () { submit(true); }, 300);
       },
       sync: function (r) { timer && timer.set(r.t0 + 60 * 60 * 1000); },
       wait: function () { $('#begin').textContent = 'Máy chủ chậm, đang thử lại...'; },
       fail: function (r) {
-        timer && timer.stop(); guard.stop(); $('#exam').hidden = true; $('#intro').hidden = false;
+        timer && timer.stop(); guard.stop(); T.exam(false); $('#exam').hidden = true; $('#intro').hidden = false;
         $('#begin').disabled = false; $('#begin').textContent = 'Bắt đầu làm bài';
         $('#err').textContent = T.err(r); $('#err').hidden = false;
       }

@@ -6,7 +6,7 @@
 <title>Listening · IELTS Mock Test</title>
 <meta name="theme-color" content="#f4e6cf">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=20261101b">
+<link rel="stylesheet" href="assets/app.css?v=20261231a">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <script src="config.js"></script>
@@ -41,12 +41,12 @@
 <nav class="qnav" id="qnav" hidden><div class="nums" id="nums"></div></nav>
 <audio id="au" preload="auto"></audio>
 <script src="assets/content.js?v=20261102a"></script>
-<script src="assets/app.js?v=20261101b"></script>
+<script src="assets/app.js?v=20261231a"></script>
 <script>
 (function () {
   var T = TS, $ = T.$, sk = 'L';
   var s = T.session(); if (!s || !s.code) { location.href = 'index.html'; return; }
-  T.bar('Listening · Nghe', '<p>Audio chỉ phát một lần. Phần đang phát có viền vàng. Hết audio, bạn có 2 phút để kiểm tra rồi bài tự nộp.</p>');
+  T.bar('Listening · Nghe', '<p>Audio chỉ phát một lần. Phần đang phát có nhãn Đang phát. Hết audio, bạn có 2 phút để kiểm tra rồi bài tự nộp.</p>');
   var key = T.draftKey(s.code, sk), draft = T.ls(key) || { answers: {}, part: 0, pos: 0, meta: {} };
   draft.flags = draft.flags || {};
   var answers = draft.answers, ids = null, au = $('#au'), durs = [0, 0, 0, 0], review = null, submitting = false;
@@ -64,7 +64,8 @@
     });
     $('#qs').innerHTML = h;
     T.restoreAnswers($('#qs'), answers);
-    var upd = T.qnav($('#nums'), answers, 1, 40, function (n) { var el = document.getElementById('w' + n) || document.getElementById('q' + n); el && el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, draft.flags, save);
+    var upd = T.qnav($('#nums'), answers, 1, 40, function (n) { var el = document.getElementById('w' + n) || document.getElementById('q' + n); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.matches('input,select') && window.innerWidth >= 900) el.focus({ preventScroll: true }); } }, draft.flags, save,
+      [0, 1, 2, 3].map(function (i) { return { label: 'Part ' + (i + 1), from: i * 10 + 1, to: i * 10 + 10 }; }));
     T.bindAnswers($('#qs'), answers, function () { save(); upd(); });
     upd(); $('#qnav').hidden = false;
     ids.forEach(function (id, i) { var a = new Audio(); a.preload = 'metadata'; a.src = BANK.L[id].audio; a.addEventListener('loadedmetadata', function () { durs[i] = a.duration || 0; tick(); }); });
@@ -124,7 +125,7 @@
         T.submit({ code: s.code, skill: sk, answers: answers, dev: T.dev(), meta: draft.meta }, function (n) { $('#submitBtn').textContent = 'Máy chủ chậm, đang thử lại (' + n + ')...'; }).then(function (r) {
           if (!r.ok) { $('#perr').textContent = T.err(r) + ' Bài làm vẫn được lưu trên máy.'; $('#perr').hidden = false; $('#submitBtn').disabled = false; submitting = false; $('#submitBtn').textContent = 'Gửi lại'; return; }
           T.ls(key, null); T.ls(key + '-t0', null); T.markInfo(sk, 'done', { raw: r.raw, band: r.band });
-          $('#qs').innerHTML = ''; $('#player').hidden = true; $('#qnav').hidden = true; $('#timer').textContent = 'Xong';
+          T.exam(false); $('#qs').innerHTML = ''; $('#player').hidden = true; $('#qnav').hidden = true; $('#timer').textContent = 'Xong';
           $('#done').innerHTML = '<div style="display:grid;gap:16px">' + T.resultCard(sk, r, 40) + T.nextStep(sk) + '</div>';
           window.scrollTo(0, 0);
         });
@@ -141,7 +142,7 @@
     T.begin(sk, {
       ready: function (r) {
         ids = r.ids; draft.started = true; save();
-        $('#intro').hidden = true; $('#player').hidden = false;
+        $('#intro').hidden = true; $('#player').hidden = false; T.exam(true);
         render(); guard.start();
         if (draft.ended) startReview();
         else if (draft.part > 0 || draft.pos > 0) { $('#resume').hidden = false; $('#pstat').textContent = 'Bài đang làm dở. Bấm Tiếp tục nghe.'; au.src = BANK.L[ids[draft.part]].audio; }
@@ -149,7 +150,7 @@
       },
       wait: function () { $('#begin').textContent = 'Máy chủ chậm, đang thử lại...'; },
       fail: function (r) {
-        submitting = true; au.pause(); review && review.stop(); submitting = false; guard.stop();
+        submitting = true; au.pause(); review && review.stop(); submitting = false; guard.stop(); T.exam(false);
         $('#player').hidden = true; $('#qs').innerHTML = ''; $('#qnav').hidden = true; $('#intro').hidden = false;
         $('#begin').disabled = false; $('#begin').textContent = 'Bắt đầu nghe';
         $('#err').textContent = T.err(r); $('#err').hidden = false;
