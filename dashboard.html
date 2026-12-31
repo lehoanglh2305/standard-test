@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4e6cf">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=20261231b">
+<link rel="stylesheet" href="assets/app.css?v=20261231c">
 <style>
 .tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
 .tbl th,.tbl td{border-bottom:1px solid var(--sand);padding:8px 10px;text-align:left;vertical-align:top}
@@ -54,10 +54,14 @@
 .sm{min-height:40px!important;padding:0 14px!important;font-size:15px!important;white-space:nowrap}
 #tbl{min-width:0}
 #tbl td{vertical-align:middle;padding:10px}
-#tbl .nmb{border:0;background:none;padding:0;font-weight:600;font-size:16px;text-align:left;cursor:pointer;color:var(--cocoa)}
+.tbl .nmb{border:0;background:none;padding:0;font-weight:600;font-size:16px;text-align:left;cursor:pointer;color:var(--cocoa)}
 #tbl tbody tr:hover{background:#fff}
-#tbl tbody tr:hover .nmb{color:var(--cobalt);text-decoration:underline}
+.tbl tbody tr:hover .nmb{color:var(--cobalt);text-decoration:underline}
 #tbl .act{text-align:right}
+/* code lists */
+.lst{min-width:0}.lst td{vertical-align:middle}.lst .act{text-align:right}
+.codeb{letter-spacing:.06em;font-size:16px}.chips{display:flex;flex-wrap:wrap;gap:4px}
+.create .row .btn{min-height:44px;padding:0 16px;font-size:15px}
 /* one student */
 .dhead{display:grid;gap:12px}
 .dtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -97,6 +101,11 @@
   #tbl td:empty{display:none}
   #tbl .act{grid-column:1/-1;text-align:left;margin-top:6px}
   #tbl td[colspan]{grid-column:1/-1}
+  .lst thead{display:none}.lst,.lst tbody{display:block}
+  .lst tr{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 0;border-bottom:1px solid var(--sand)}
+  .lst td{border:0;padding:0}.lst td:first-child,.lst td[data-l="Tiến độ"],.lst td[data-l="Khóa gợi ý"],.lst .act{flex:1 1 100%;text-align:left}
+  .lst td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--mocha)}
+  .lst td:empty{display:none}
   .find{flex:1 1 100%}
   .tools .seg{width:100%;flex-wrap:nowrap;overflow-x:auto}.tools .seg button{padding:0 10px;flex:1 0 auto;font-size:15px}
 }
@@ -134,26 +143,26 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
     </section>
 
     <section id="vcodes" hidden style="display:grid;gap:16px">
-      <div class="card" style="display:grid;gap:10px">
+      <div class="card create" style="display:grid;gap:10px">
         <h2>Tạo mã vào thi</h2>
         <p class="small">Mỗi dòng một học viên, theo dạng: Họ và tên, Lớp. Mỗi học viên nhận một mã và một bộ đề chọn ngẫu nhiên.</p>
-        <textarea class="essay" id="names" style="min-height:140px" placeholder="Nguyễn Văn An, IELTS T10&#10;Trần Thị Bình, IELTS T10"></textarea>
+        <textarea class="essay" id="names" style="min-height:96px" placeholder="Nguyễn Văn An, IELTS T10&#10;Trần Thị Bình, IELTS T10"></textarea>
         <div class="row"><button class="btn blue" id="create">Tạo mã</button><button class="btn ghost" id="csv">Xuất CSV danh sách mã</button><button class="btn ghost" id="copy">Sao chép danh sách để gửi Zalo</button></div>
         <p class="msg" id="cmsg" hidden></p>
       </div>
-      <div class="card scroll"><table class="tbl" id="ctbl"><thead><tr><th>Họ tên</th><th>Lớp</th><th>Mã</th><th>Đề được giao</th><th>Trạng thái</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="card"><table class="tbl lst" id="ctbl"><thead><tr><th>Học viên</th><th>Mã</th><th>Tiến độ</th><th>Đề được giao</th><th></th></tr></thead><tbody></tbody></table></div>
     </section>
 
     <section id="ventry" hidden style="display:grid;gap:16px">
       <p class="msg err" id="eerr" hidden></p>
-      <div class="card" style="display:grid;gap:10px">
+      <div class="card create" style="display:grid;gap:10px">
         <h2>Tạo mã kiểm tra đầu vào</h2>
         <p class="small">Mỗi dòng một học viên, theo dạng: Họ và tên, ghi chú (ví dụ số điện thoại, đối tượng, mục tiêu). Bài kiểm tra 60 phút, mỗi mã làm một lần.</p>
-        <textarea class="essay" id="enames" style="min-height:120px" placeholder="Nguyễn Văn An, 0901234567, sinh viên, IELTS&#10;Trần Thị Bình, 0912345678, người đi làm"></textarea>
+        <textarea class="essay" id="enames" style="min-height:96px" placeholder="Nguyễn Văn An, 0901234567, sinh viên, IELTS&#10;Trần Thị Bình, 0912345678, người đi làm"></textarea>
         <div class="row"><button class="btn blue" id="ecreate">Tạo mã</button><button class="btn ghost" id="ecopy">Sao chép danh sách để gửi Zalo</button><button class="btn ghost" id="ecsv">Xuất CSV kết quả</button><button class="btn ghost" id="ereload">Tải lại</button></div>
         <p class="msg" id="emsg" hidden></p>
       </div>
-      <div class="card scroll"><table class="tbl" id="etbl"><thead><tr><th>Họ tên</th><th>Ghi chú</th><th>Mã</th><th>Trạng thái</th><th>CEFR</th><th>Phần A</th><th>Nghe</th><th>Đọc</th><th>Tổng</th><th>Khóa gợi ý</th><th>Vi phạm</th></tr></thead><tbody></tbody></table></div>
+      <div class="card"><table class="tbl lst" id="etbl"><thead><tr><th>Học viên</th><th>Trạng thái</th><th>CEFR</th><th>Phần A</th><th>Nghe</th><th>Đọc</th><th>Tổng</th><th>Khóa gợi ý</th><th>Vi phạm</th></tr></thead><tbody></tbody></table></div>
       <div id="edetail"></div>
     </section>
   </div>
@@ -161,9 +170,9 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
 <script src="assets/content.js?v=20261102a"></script>
 <script src="assets/descriptors.js?v=20261101b"></script>
 <script src="assets/descriptors-vi.js?v=20261101b"></script>
-<script src="assets/app.js?v=20261231b"></script>
+<script src="assets/app.js?v=20261231c"></script>
 <script src="assets/entry-content.js?v=20261101c"></script>
-<script src="assets/entry-dashboard.js?v=20261231a"></script>
+<script src="assets/entry-dashboard.js?v=20261231b"></script>
 <script>
 (function () {
   var T = TS, $ = T.$, KEY = '', rows = [], pick = null, flash = '';
@@ -305,10 +314,10 @@ iframe.au{width:100%;height:80px;border:1px solid var(--sand);border-radius:10px
       var c = '';
       rows.forEach(function (x) {
         var asg = x.asg ? [].concat(x.asg.L, x.asg.R, x.asg.W, x.asg.S).join(' ') : '';
-        var st = T.ORDER.map(function (k) { var v = (x.st[k] || {}).s || 'open'; return T.SKVI[k] + ': ' + (v === 'open' ? 'chưa mở' : v === 'started' ? 'đang làm' : 'đã nộp'); }).join(' · ');
-        c += '<tr><td>' + T.esc(x.name) + '</td><td>' + T.esc(x.cls) + '</td><td class="num"><b>' + x.code + '</b></td><td class="small">' + asg + '</td><td class="small">' + st + '</td><td><button class="btn ghost" style="min-height:36px;padding:0 12px" data-del="' + x.code + '">Xóa</button></td></tr>';
+        var st = T.ORDER.map(function (k) { var v = (x.st[k] || {}).s || 'open'; return '<span class="chip ' + (v === 'open' ? '' : v === 'started' ? 'run' : 'ok') + '">' + T.SKVI[k] + (v === 'open' ? '' : v === 'started' ? ': đang làm' : ': đã nộp') + '</span>'; }).join(' ');
+        c += '<tr><td><b>' + T.esc(x.name) + '</b><div class="small">' + T.esc(x.cls) + '</div></td><td data-l="Mã" class="num"><b class="codeb">' + x.code + '</b></td><td data-l="Tiến độ"><div class="chips">' + st + '</div></td><td data-l="Đề được giao" class="small">' + asg + '</td><td class="act"><button class="btn ghost sm" data-del="' + x.code + '">Xóa</button></td></tr>';
       });
-      $('#ctbl tbody').innerHTML = c;
+      $('#ctbl tbody').innerHTML = c || '<tr><td colspan="5" class="small">Chưa có mã nào. Nhập danh sách ở ô phía trên.</td></tr>';
   }
   function rowOf(code) { return rows.filter(function (x) { return x.code === code; })[0]; }
   function saved(code, skill, band, x) {   // update the table without reloading the whole list

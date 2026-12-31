@@ -202,3 +202,70 @@ td.c,th.c{text-align:center}
   .hbtn{padding:0 10px}
 }
 @media print{body{display:none}}
+
+/* ==================== leaner look, matched to the IELTS screens ==================== */
+.stamp,.ptitle,.fpart b,th{font-family:var(--sans);font-weight:600;letter-spacing:0;text-transform:none}
+.ptitle{font-size:15px}.fpart b{font-size:15px}th{font-size:14px}
+.hero{background:var(--yellow);border-radius:28px;padding:clamp(20px,4vw,36px);display:grid;gap:18px;box-shadow:var(--shadow)}
+.hero h1{font:800 clamp(38px,6vw,56px)/1 var(--display);color:var(--ink-blue)}
+.hero h1+p{margin-top:8px;max-width:54ch}
+.hero label{display:block;font-weight:600;margin-bottom:6px}
+.hero .hint{font-size:15px}
+.coderow{display:flex;gap:10px;max-width:460px}
+.coderow .codein{flex:1;min-width:0;max-width:none;min-height:56px}
+.coderow .btn{min-height:56px;border-radius:12px;white-space:nowrap}
+.codein::placeholder{color:#a58f85;opacity:1}
+.ends{justify-content:flex-end}
+#resultCard{display:grid;gap:16px}
+.rlab{font-weight:600;margin-top:10px}.rbig{font:800 clamp(72px,14vw,112px)/.95 var(--display);color:var(--ink-blue);margin-bottom:8px}
+.rbs{display:grid;gap:14px 28px;grid-template-columns:1fr 1fr;margin:14px 0}
+.rb p{display:flex;justify-content:space-between;margin-bottom:5px}
+.bar9{height:8px;border-radius:999px;background:#ecdcc0;overflow:hidden}.bar9 i{display:block;height:100%;border-radius:999px;background:var(--cobalt)}
+/* the test itself: white, few colours */
+.xbar,.xnav,.work,.vsw{--paper:#fff;--cream:#f3f5f8;--cocoa:#1f2328;--mocha:#59616c;--sand:#d5dae1;color:var(--cocoa)}
+.pane.right{background:#fff}
+.pane.left{border-right:1px solid var(--sand)}
+.xbar .timerbox{background:var(--cream);border-radius:8px}
+.xbar .timer{color:var(--cocoa)}.xbar .timer.low{color:var(--bad)}.xbar .timer.off{color:var(--mocha)}
+.xbar .icon{color:var(--mocha)}.xbar .icon:hover{background:#e3e7ed}
+.hbtn{border-width:1px;border-color:var(--sand);border-radius:8px}
+.optA,.q,.lsec,.opt{border-width:1px;border-radius:8px}.optA .L{border-radius:6px}
+.work .btn,.flagbtn{border-radius:8px}
+.work .player{background:var(--cream);color:var(--cocoa)}
+.work .player .btn{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.work .prog{background:#d5dae1}.work .prog i{background:var(--cobalt)}
+.work .player small{color:var(--mocha)}.work .player input[type=range]{accent-color:var(--cobalt)}
+.work .input{border-color:#8a929d;border-radius:6px}
+.mini{color:#8a929d}
+.qnav{gap:4px}
+.qnav button{flex:1 1 0;min-width:24px;max-width:38px;border-width:1px;border-radius:6px}
+.qnav button.cur{outline:2px solid var(--cobalt);outline-offset:1px}
+@media (max-width:1500px){.legend{display:none}}
+.ph,.vsw{display:none}
+@media (max-width:760px){
+  .qnav button{flex:0 0 auto;width:44px;height:44px;max-width:none}
+  .qnav{gap:6px}
+  .meta{grid-template-columns:repeat(3,1fr);gap:8px}.meta div{padding:8px 4px}.meta span{font-size:13px;line-height:1.3;display:block}
+  .rbs{grid-template-columns:1fr}
+  .ends .btn{flex:1 1 100%}.ends .btn.blue{order:-1}
+  .ph{display:block}.box.ph{display:grid}
+  .vsw{display:flex;gap:4px;position:fixed;top:var(--hh);left:0;right:0;z-index:28;background:#fff;border-bottom:1px solid var(--sand);padding:6px 10px}
+  .vsw button{flex:1;min-height:44px;border:0;border-radius:8px;background:var(--cream);font-weight:600;color:var(--mocha)}
+  .vsw button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
+  .vsw button.new{box-shadow:inset 0 0 0 2px var(--cobalt);color:var(--cobalt)}
+  .work.sw{padding-top:calc(var(--hh) + 57px)}
+  .work.sw .pane.right,.work.sw.vr .pane.left{display:none}
+  .work.sw.vr .pane.right{display:block}
+  .work .pane.left{border:0}
+  .q,.secHead{scroll-margin:calc(var(--hh) + 70px)}
+  .qctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .qctl .btn,.qctl .flagbtn{padding:0 6px;justify-content:center;font-size:15px;white-space:nowrap}
+  .mini{width:44px;height:44px;margin:-7px -8px -7px 0}
+}
+@media (max-width:520px){
+  .bar{gap:6px}
+  .who b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;font-size:13px}
+  #nextPartT{display:inline;font-size:13px}.hbtn.go svg,.timerbox .icon{display:none}
+  .timerbox{padding:9px 8px}
+}
+html.testing,html.testing body{background:#fff}

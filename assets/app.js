@@ -202,6 +202,7 @@
       '<span class="gvio small" id="gvio" hidden></span><button class="hbtn xonly" id="fsBtn" type="button" title="Đổi cỡ chữ">A<span aria-hidden="true">A</span></button><button class="hbtn" id="helpBtn" type="button" aria-label="Trợ giúp"><span class="lg">Trợ giúp</span><span class="sm" aria-hidden="true">?</span></button>' +
       '<div class="tbox"><div class="timer idle num" id="timer">--:--</div><button class="teye" id="teye" type="button" title="Ẩn hoặc hiện đồng hồ" aria-label="Ẩn hoặc hiện đồng hồ">' + eye + '</button></div><span id="barSubmit" class="xonly"></span></div></div>';
     document.body.insertBefore(h, document.body.firstChild);
+    A.$$('[data-ic]').forEach(function (x) { x.insertAdjacentHTML('afterbegin', A.skIcon(x.getAttribute('data-ic'))); });
     h.querySelector('#helpBtn').onclick = function () { A.help(helpExtra); };
     h.querySelector('#teye').onclick = function () { A.hideTimer(!A.hideTimer()); var t = document.getElementById('timer'); t && t._tick && t._tick(); };
   };

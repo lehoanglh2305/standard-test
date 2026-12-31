@@ -28,10 +28,12 @@
     var h = '';
     rows.forEach(function (x) {
       var d = x.st === 'done';
-      h += '<tr data-code="' + x.code + '"' + (x.code === pick ? ' class="pick"' : '') + '><td><b>' + T.esc(x.name) + '</b></td><td class="small">' + T.esc(x.cls) + '</td><td class="num">' + x.code + '</td><td>' + (STV[x.st] || x.st) + (x.late ? ' <span class="chip wait">muộn</span>' : '') + '</td>' +
-        '<td><b>' + (d ? T.esc(x.cefr) : '') + '</b></td><td>' + (d ? x.A + '/40' : '') + '</td><td>' + (d ? x.L + '/20' : '') + '</td><td>' + (d ? x.R + '/13' : '') + '</td><td>' + (d ? '<b>' + x.pct + '%</b>' : '') + '</td><td class="small">' + (d ? T.esc(x.course) : '') + '</td><td>' + (x.vio ? x.vio + ' lần' : '') + '</td></tr>';
+      h += '<tr data-code="' + x.code + '"' + (x.code === pick ? ' class="pick"' : '') + '><td><button type="button" class="nmb">' + T.esc(x.name) + '</button><div class="small">' + (x.cls ? T.esc(x.cls) + ' · ' : '') + '<span class="num">' + x.code + '</span></div></td>' +
+        '<td data-l="Trạng thái">' + (STV[x.st] || x.st) + (x.late ? ' <span class="chip wait">muộn</span>' : '') + '</td>' +
+        [['CEFR', '<b>' + T.esc(x.cefr) + '</b>'], ['Phần A', x.A + '/40'], ['Nghe', x.L + '/20'], ['Đọc', x.R + '/13'], ['Tổng', '<b>' + x.pct + '%</b>'], ['Khóa gợi ý', T.esc(x.course)]].map(function (v) { return d ? '<td data-l="' + v[0] + '">' + v[1] + '</td>' : '<td></td>'; }).join('') +
+        (x.vio ? '<td data-l="Vi phạm">' + x.vio + ' lần</td>' : '<td></td>') + '</tr>';
     });
-    $('#etbl tbody').innerHTML = h || '<tr><td colspan="11" class="small">Chưa có mã nào. Tạo mã ở ô phía trên.</td></tr>';
+    $('#etbl tbody').innerHTML = h || '<tr><td colspan="9" class="small">Chưa có mã nào. Tạo mã ở ô phía trên.</td></tr>';
   }
   function rowOf(code) { return rows.filter(function (x) { return x.code === code; })[0]; }
 
@@ -116,7 +118,7 @@
     open: function (key) {
       KEY = key || (function () { try { return sessionStorage.getItem('ts-ielts-key') || ''; } catch (e) { return ''; } })();
       if (!bound) { bind(); bound = true; }
-      if (!loaded) { $('#etbl tbody').innerHTML = '<tr><td colspan="11" class="small">Đang tải...</td></tr>'; }
+      if (!loaded) { $('#etbl tbody').innerHTML = '<tr><td colspan="9" class="small">Đang tải...</td></tr>'; }
       load();
     }
   };
